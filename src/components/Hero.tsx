@@ -7,6 +7,7 @@ import {
   PhoneCall,
   Smartphone,
 } from 'lucide-react';
+import { WHATSAPP_URL, WhatsAppIcon } from './WhatsAppButton';
 
 const quickBenefits = [
   {
@@ -54,12 +55,12 @@ export const Hero: React.FC = () => {
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <a
-                href="https://wa.me/919347973942?text=Hi%20Varnesh%20Solutions%2C%20I%20would%20like%20to%20know%20more%20about%20building%20a%20website%2C%20automation%2C%20or%20app."
+                href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-6 py-3.5 text-sm font-semibold text-white shadow-md shadow-emerald-600/20 transition hover:bg-[#20bd5a]"
               >
-                <MessageSquareHeart className="h-4 w-4" />
+                <WhatsAppIcon className="h-5 w-5 text-white" />
                 Chat on WhatsApp
               </a>
               <a

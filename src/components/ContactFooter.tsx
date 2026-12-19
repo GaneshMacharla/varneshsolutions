@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Mail, MessageCircle, Phone, Send } from 'lucide-react';
+import { CheckCircle2, Mail, Phone, Send } from 'lucide-react';
 import { Logo } from './Logo';
+import { WHATSAPP_URL, WhatsAppIcon } from './WhatsAppButton';
 
 export const ContactFooter: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
@@ -51,12 +52,12 @@ export const ContactFooter: React.FC = () => {
 
               <div className="mt-8 space-y-4">
                 <a
-                  href="https://wa.me/919347973942?text=Hi%20Varnesh%20Solutions%2C%20I%20would%20like%20to%20know%20more%20about%20building%20a%20website%2C%20automation%2C%20or%20app."
+                  href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-100"
                 >
-                  <MessageCircle className="h-5 w-5 text-[#25D366]" />
+                  <WhatsAppIcon className="h-5 w-5 text-[#25D366]" />
                   <span>Chat on WhatsApp: 9347973942</span>
                 </a>
                 <a
