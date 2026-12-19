@@ -6,7 +6,6 @@ const navLinks = [
   { label: 'Solutions', href: '#solutions' },
   { label: 'Mockups', href: '#mockups' },
   { label: 'Case Studies', href: '#case-studies' },
-  { label: 'Brand & Logo', href: '#brand' },
   { label: 'Process', href: '#process' },
 ];
 

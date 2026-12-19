@@ -1,4 +1,3 @@
-import { BrandShowcase } from './components/BrandShowcase';
 import { CaseStudies } from './components/CaseStudies';
 import { ContactFooter } from './components/ContactFooter';
 import { Hero } from './components/Hero';
@@ -16,7 +15,6 @@ export function App() {
         <Solutions />
         <MockupShowcase />
         <CaseStudies />
-        <BrandShowcase />
         <ProcessAndTestimonials />
       </main>
       <ContactFooter />

@@ -183,9 +183,6 @@ export const ContactFooter: React.FC = () => {
             <a href="#case-studies" className="hover:text-cyan-300">
               Case Studies
             </a>
-            <a href="#brand" className="hover:text-cyan-300">
-              Brand &amp; Logo
-            </a>
             <a href="#contact" className="hover:text-cyan-300">
               Contact
             </a>
