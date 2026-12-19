@@ -9,7 +9,7 @@ import { Solutions } from './components/Solutions';
 
 export function App() {
   return (
-    <div className="min-h-screen bg-[#060913] text-slate-100">
+    <div className="min-h-screen bg-white text-slate-900">
       <Navbar />
       <main>
         <Hero />

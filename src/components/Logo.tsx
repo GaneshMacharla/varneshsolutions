@@ -3,12 +3,14 @@ import React from 'react';
 interface LogoProps {
   size?: number;
   showWordmark?: boolean;
+  theme?: 'light' | 'dark';
   className?: string;
 }
 
 export const Logo: React.FC<LogoProps> = ({
   size = 40,
   showWordmark = true,
+  theme = 'light',
   className = '',
 }) => {
   return (
@@ -19,7 +21,7 @@ export const Logo: React.FC<LogoProps> = ({
         viewBox="0 0 64 64"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="shrink-0 drop-shadow-[0_0_18px_rgba(34,211,238,0.22)]"
+        className="shrink-0 drop-shadow-sm"
         aria-label="Varnesh Solutions Logo"
       >
         <defs>
@@ -45,10 +47,18 @@ export const Logo: React.FC<LogoProps> = ({
 
       {showWordmark && (
         <div className="flex flex-col leading-none">
-          <span className="font-display text-lg font-extrabold tracking-tight text-white">
+          <span
+            className={`font-display text-lg font-extrabold tracking-tight ${
+              theme === 'dark' ? 'text-white' : 'text-slate-900'
+            }`}
+          >
             VARNESH
           </span>
-          <span className="mt-1 font-mono text-[10px] font-semibold tracking-[0.28em] text-cyan-400">
+          <span
+            className={`mt-1 text-[10px] font-bold tracking-[0.26em] ${
+              theme === 'dark' ? 'text-cyan-400' : 'text-blue-600'
+            }`}
+          >
             SOLUTIONS
           </span>
         </div>

@@ -3,94 +3,96 @@ import { Quote } from 'lucide-react';
 
 const steps = [
   {
-    num: '01',
-    title: 'Free 15-Min Chat',
+    num: '1',
+    title: 'We Have a Quick Chat',
     detail:
-      'Tell us about your business and what you want to achieve—no technical words needed.',
+      'Call or message us. Tell us what your business does and what headache you want to fix.',
   },
   {
-    num: '02',
-    title: 'See a Visual Preview',
+    num: '2',
+    title: 'You See a Preview First',
     detail:
-      'We show you a clear design and a fixed price before we start building, so there are zero surprises.',
+      'We show you a clear picture of how your website or app will look and give you one clear price.',
   },
   {
-    num: '03',
+    num: '3',
     title: 'We Build Everything',
     detail:
-      'We create your website, set up your automations, or build your app and test every button.',
+      'You don’t have to lift a finger. We build, test, and set up every button and automatic reply.',
   },
   {
-    num: '04',
-    title: 'Launch & Ongoing Help',
+    num: '4',
+    title: 'Go Live + Ongoing Help',
     detail:
-      'We put everything live, show you how easy it is to use, and stay available whenever you need updates.',
+      'We launch it, show you how to use it in 10 minutes, and are always a phone call away if you need changes.',
   },
 ];
 
 const testimonials = [
   {
     quote:
-      'They explained everything in plain language and built us a clean website that started bringing in customer calls the very first week.',
+      'I know nothing about websites, and they made everything super easy. We started getting customer calls the very first week.',
     author: 'Ramesh Nair',
-    role: 'Founder, UrbanHomes Interiors',
+    role: 'Owner, UrbanHomes Interiors',
   },
   {
     quote:
-      'Our WhatsApp and appointment reminders now run automatically. My staff saves at least two hours every single day.',
+      'Our WhatsApp replies and patient reminders run automatically now. It saves my staff at least two hours every single day.',
     author: 'Dr. Priya Sharma',
-    role: 'Director, AetherCare Clinic',
+    role: 'Sunrise Dental & Care Clinic',
   },
   {
     quote:
-      'Our customers love how easy our new mobile booking app is to use. Varnesh Solutions handled everything from design to launch.',
+      'Our customers love booking from their phone, and I can see all orders on one simple screen. Best decision for our business.',
     author: 'Karthik Reddy',
-    role: 'Owner, Kinetix Home Services',
+    role: 'Founder, Kinetix Home Services',
   },
 ];
 
 export const ProcessAndTestimonials: React.FC = () => {
   return (
-    <section id="process" className="border-b border-slate-800/70 py-20 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="process" className="border-b border-slate-200 bg-slate-50 py-16 sm:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-cyan-400">
-            How It Works
+          <span className="text-xs font-bold uppercase tracking-wider text-blue-600">
+            Simple 4-Step Process
           </span>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-            Four Simple Steps From Idea to Launch.
+          <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            How We Work Together — Zero Stress.
           </h2>
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s) => (
             <div
               key={s.num}
-              className="rounded-2xl border border-slate-800/80 bg-slate-900/40 p-6"
+              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
             >
-              <span className="font-mono text-xs font-bold text-cyan-400">STEP {s.num}</span>
-              <h3 className="mt-3 text-lg font-bold text-white">{s.title}</h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-slate-400">{s.detail}</p>
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-600 text-sm font-bold text-white">
+                {s.num}
+              </div>
+              <h3 className="mt-4 text-lg font-bold text-slate-900">{s.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{s.detail}</p>
             </div>
           ))}
         </div>
 
         {/* Testimonials */}
-        <div className="mt-16 grid gap-6 lg:grid-cols-3">
+        <div className="mt-14 grid gap-6 lg:grid-cols-3">
           {testimonials.map((t) => (
             <div
               key={t.author}
-              className="flex flex-col justify-between rounded-2xl border border-slate-800/80 bg-[#0b1120] p-6"
+              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
             >
               <div>
-                <Quote className="h-6 w-6 text-cyan-400/60" />
-                <p className="mt-4 text-sm leading-relaxed text-slate-300">
+                <Quote className="h-6 w-6 text-blue-500/40" />
+                <p className="mt-3 text-sm leading-relaxed text-slate-700">
                   &ldquo;{t.quote}&rdquo;
                 </p>
               </div>
-              <div className="mt-6 border-t border-slate-800/80 pt-4">
-                <div className="text-sm font-bold text-white">{t.author}</div>
-                <div className="text-xs text-slate-400">{t.role}</div>
+              <div className="mt-5 border-t border-slate-100 pt-4">
+                <div className="text-sm font-bold text-slate-900">{t.author}</div>
+                <div className="text-xs text-slate-500">{t.role}</div>
               </div>
             </div>
           ))}
