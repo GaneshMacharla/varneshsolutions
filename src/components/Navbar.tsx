@@ -3,10 +3,10 @@ import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { Logo } from './Logo';
 
 const navLinks = [
-  { label: 'Solutions', href: '#solutions' },
-  { label: 'Mockups', href: '#mockups' },
-  { label: 'Case Studies', href: '#case-studies' },
-  { label: 'Process', href: '#process' },
+  { label: 'What We Do', href: '#solutions' },
+  { label: 'Examples', href: '#mockups' },
+  { label: 'Results', href: '#case-studies' },
+  { label: 'How It Works', href: '#process' },
 ];
 
 export const Navbar: React.FC = () => {
@@ -36,7 +36,7 @@ export const Navbar: React.FC = () => {
             href="#contact"
             className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-cyan-400 to-blue-600 px-4 py-2 text-sm font-semibold text-slate-950 shadow-[0_0_24px_rgba(34,211,238,0.28)] transition hover:brightness-110"
           >
-            Book Architecture Call
+            Get a Free Quote
             <ArrowUpRight className="h-4 w-4" />
           </a>
         </div>
@@ -69,7 +69,7 @@ export const Navbar: React.FC = () => {
               onClick={() => setOpen(false)}
               className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-cyan-400 to-blue-600 px-4 py-2.5 text-sm font-semibold text-slate-950"
             >
-              Book Architecture Call
+              Get a Free Quote
               <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>

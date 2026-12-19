@@ -18,7 +18,7 @@ type MockupView = 'website' | 'automation' | 'app';
 
 export const MockupShowcase: React.FC = () => {
   const [view, setView] = useState<MockupView>('website');
-  const [siteMode, setSiteMode] = useState<'saas' | 'store'>('saas');
+  const [siteMode, setSiteMode] = useState<'business' | 'store'>('business');
   const [bookingConfirmed, setBookingConfirmed] = useState(false);
 
   return (
@@ -27,18 +27,18 @@ export const MockupShowcase: React.FC = () => {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-cyan-400">
-              Interactive Product Mockups
+              See What You Get
             </span>
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-              Preview Our Websites, Automations &amp; Apps.
+              Simple Examples of What We Build.
             </h2>
             <p className="mt-4 text-base text-slate-400">
-              Explore live-styled mockups of what we build for clients—from conversion-focused
-              websites to 24/7 automation workflows and mobile customer apps.
+              Click through the three tabs to see what your website, automatic follow-up system, or
+              customer phone app can look like.
             </p>
           </div>
 
-          {/* Mockup Switcher */}
+          {/* Switcher */}
           <div className="inline-flex flex-wrap gap-2 rounded-xl border border-slate-800 bg-slate-950/80 p-1.5">
             <button
               type="button"
@@ -50,7 +50,7 @@ export const MockupShowcase: React.FC = () => {
               }`}
             >
               <Laptop className="h-3.5 w-3.5" />
-              Website Studio
+              Your Website
             </button>
             <button
               type="button"
@@ -62,7 +62,7 @@ export const MockupShowcase: React.FC = () => {
               }`}
             >
               <Workflow className="h-3.5 w-3.5" />
-              Automation Engine
+              Auto Follow-Ups
             </button>
             <button
               type="button"
@@ -74,12 +74,12 @@ export const MockupShowcase: React.FC = () => {
               }`}
             >
               <Smartphone className="h-3.5 w-3.5" />
-              Mobile &amp; Web App
+              Phone App
             </button>
           </div>
         </div>
 
-        {/* MOCKUP 1: Website Studio */}
+        {/* EXAMPLE 1: Website */}
         {view === 'website' && (
           <div className="mt-10 overflow-hidden rounded-2xl border border-slate-800 bg-[#0b1120] shadow-[0_30px_90px_rgba(2,6,23,0.9)]">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 bg-slate-950/90 px-5 py-3">
@@ -87,32 +87,32 @@ export const MockupShowcase: React.FC = () => {
                 <span className="h-3 w-3 rounded-full bg-rose-500/80" />
                 <span className="h-3 w-3 rounded-full bg-amber-400/80" />
                 <span className="h-3 w-3 rounded-full bg-emerald-400/80" />
-                <div className="ml-3 rounded-md border border-slate-800 bg-slate-900 px-3 py-1 font-mono text-xs text-slate-400">
-                  {siteMode === 'saas' ? 'https://yourbrand.com' : 'https://shop.yourbrand.com'}
+                <div className="ml-3 rounded-md border border-slate-800 bg-slate-900 px-3 py-1 text-xs text-slate-400">
+                  {siteMode === 'business' ? 'www.yourbusiness.com' : 'shop.yourbusiness.com'}
                 </div>
               </div>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => setSiteMode('saas')}
-                  className={`rounded-md px-2.5 py-1 font-mono text-xs ${
-                    siteMode === 'saas'
+                  onClick={() => setSiteMode('business')}
+                  className={`rounded-md px-2.5 py-1 text-xs font-medium ${
+                    siteMode === 'business'
                       ? 'bg-cyan-400/20 text-cyan-300 ring-1 ring-cyan-400/40'
                       : 'text-slate-400 hover:text-slate-200'
                   }`}
                 >
-                  Business Site
+                  Service Website
                 </button>
                 <button
                   type="button"
                   onClick={() => setSiteMode('store')}
-                  className={`rounded-md px-2.5 py-1 font-mono text-xs ${
+                  className={`rounded-md px-2.5 py-1 text-xs font-medium ${
                     siteMode === 'store'
                       ? 'bg-cyan-400/20 text-cyan-300 ring-1 ring-cyan-400/40'
                       : 'text-slate-400 hover:text-slate-200'
                   }`}
                 >
-                  E-Commerce
+                  Online Shop
                 </button>
               </div>
             </div>
@@ -120,79 +120,73 @@ export const MockupShowcase: React.FC = () => {
             <div className="grid gap-6 p-6 lg:grid-cols-12">
               <div className="space-y-4 lg:col-span-8">
                 <div className="rounded-xl border border-slate-800 bg-gradient-to-br from-slate-900 via-[#0d152a] to-slate-950 p-6">
-                  <div className="inline-flex items-center gap-1.5 rounded-full bg-cyan-400/10 px-3 py-1 font-mono text-[11px] text-cyan-300">
+                  <div className="inline-flex items-center gap-1.5 rounded-full bg-cyan-400/10 px-3 py-1 text-[11px] font-medium text-cyan-300">
                     <Globe className="h-3 w-3" />
-                    {siteMode === 'saas' ? 'Flagship Brand Website' : 'High-Speed Online Store'}
+                    {siteMode === 'business' ? 'Modern Business Website' : '24/7 Online Shop'}
                   </div>
                   <h3 className="mt-3 text-2xl font-extrabold text-white">
-                    {siteMode === 'saas'
-                      ? 'Turn Visitors into Booked Calls Automatically.'
-                      : 'Seamless Storefront with Instant UPI & Card Checkout.'}
+                    {siteMode === 'business'
+                      ? 'Clear, Trustworthy, and Easy to Contact You.'
+                      : 'Let Customers Browse and Pay in 30 Seconds.'}
                   </h3>
                   <p className="mt-2 max-w-lg text-xs leading-relaxed text-slate-400">
-                    {siteMode === 'saas'
-                      ? 'Mobile-first UI, 99/100 Google Lighthouse speed, integrated lead forms, and SEO structure built to rank and convert.'
-                      : 'Product catalog, smart cart, Razorpay/Stripe checkout, and automated WhatsApp order confirmations.'}
+                    {siteMode === 'business'
+                      ? 'Visitors immediately see what you offer, read real customer reviews, and can call, WhatsApp, or book an appointment with one tap.'
+                      : 'Show your products with crisp photos, simple filters, and instant checkout using UPI, debit/credit cards, or cash on delivery.'}
                   </p>
                   <div className="mt-5 flex flex-wrap gap-3">
                     <span className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-400 px-4 py-2 text-xs font-bold text-slate-950">
-                      {siteMode === 'saas' ? 'Book Free Demo' : 'Shop Collection'}
+                      {siteMode === 'business' ? 'Book a Call' : 'Buy Now'}
                       <ArrowRight className="h-3.5 w-3.5" />
                     </span>
                     <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 px-4 py-2 text-xs font-semibold text-slate-200">
-                      {siteMode === 'saas' ? 'View Portfolio' : 'Track Order'}
+                      {siteMode === 'business' ? 'Message on WhatsApp' : 'View Cart'}
                     </span>
                   </div>
                 </div>
 
-                {/* Performance & Conversion Bar */}
+                {/* Simple Results */}
                 <div className="grid gap-4 sm:grid-cols-3">
                   <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-                    <div className="text-xs text-slate-400">Page Load Speed</div>
-                    <div className="mt-1.5 font-display text-2xl font-bold text-cyan-300">0.42s</div>
-                    <div className="mt-1 font-mono text-[11px] text-emerald-400">99/100 Lighthouse</div>
+                    <div className="text-xs text-slate-400">Opens Fast</div>
+                    <div className="mt-1.5 font-display text-2xl font-bold text-cyan-300">&lt; 1 sec</div>
+                    <div className="mt-1 text-[11px] text-emerald-400">No waiting to load</div>
                   </div>
                   <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-                    <div className="text-xs text-slate-400">
-                      {siteMode === 'saas' ? 'Monthly Leads' : 'Checkout Conversion'}
-                    </div>
-                    <div className="mt-1.5 font-display text-2xl font-bold text-white">
-                      {siteMode === 'saas' ? '+310%' : '4.8%'}
-                    </div>
-                    <div className="mt-1 font-mono text-[11px] text-emerald-400">
-                      {siteMode === 'saas' ? 'vs old site' : '2x industry avg'}
-                    </div>
+                    <div className="text-xs text-slate-400">More Customers</div>
+                    <div className="mt-1.5 font-display text-2xl font-bold text-white">3x</div>
+                    <div className="mt-1 text-[11px] text-emerald-400">More calls &amp; orders</div>
                   </div>
                   <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-                    <div className="text-xs text-slate-400">Mobile Responsive</div>
+                    <div className="text-xs text-slate-400">Works on Phones</div>
                     <div className="mt-1.5 font-display text-2xl font-bold text-emerald-300">100%</div>
-                    <div className="mt-1 font-mono text-[11px] text-slate-400">All Screen Sizes</div>
+                    <div className="mt-1 text-[11px] text-slate-400">Fits every screen</div>
                   </div>
                 </div>
               </div>
 
-              {/* Right Deliverables List */}
+              {/* Right Checklist */}
               <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-5 lg:col-span-4">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-sm font-semibold text-white">Included in Every Website</h4>
+                  <h4 className="text-sm font-semibold text-white">Included With Every Site</h4>
                   <Sparkles className="h-4 w-4 text-cyan-400" />
                 </div>
                 <div className="mt-4 space-y-3 text-xs">
                   {[
                     {
-                      title: 'Custom UI/UX & Brand Logo Alignment',
-                      tag: 'Figma + Code',
+                      title: 'Custom Design & Brand Logo',
+                      tag: 'Made for your business',
                       status: 'Included',
                     },
                     {
-                      title: 'Technical SEO, Sitemap & Analytics',
-                      tag: 'Google Ready',
+                      title: 'Google Search Setup',
+                      tag: 'So people find you',
                       status: 'Included',
                     },
                     {
-                      title: 'WhatsApp, CRM & Email Lead Sync',
-                      tag: 'Automated',
-                      status: 'Connected',
+                      title: 'WhatsApp & Call Buttons',
+                      tag: 'One-tap contact',
+                      status: 'Included',
                     },
                   ].map((item) => (
                     <div
@@ -200,7 +194,7 @@ export const MockupShowcase: React.FC = () => {
                       className="rounded-lg border border-slate-800/80 bg-slate-900/70 p-3"
                     >
                       <div className="font-medium text-slate-200">{item.title}</div>
-                      <div className="mt-2 flex items-center justify-between font-mono text-[11px]">
+                      <div className="mt-2 flex items-center justify-between text-[11px]">
                         <span className="text-cyan-400">{item.tag}</span>
                         <span className="rounded bg-slate-800 px-2 py-0.5 text-emerald-300">
                           {item.status}
@@ -214,50 +208,49 @@ export const MockupShowcase: React.FC = () => {
           </div>
         )}
 
-        {/* MOCKUP 2: Automation Engine */}
+        {/* EXAMPLE 2: Automations */}
         {view === 'automation' && (
           <div className="mt-10 overflow-hidden rounded-2xl border border-slate-800 bg-[#0b1120] shadow-[0_30px_90px_rgba(2,6,23,0.9)]">
             <div className="flex items-center justify-between border-b border-slate-800 bg-slate-950/90 px-5 py-3">
-              <div className="flex items-center gap-2 font-mono text-xs text-slate-300">
+              <div className="flex items-center gap-2 text-xs font-medium text-slate-300">
                 <Workflow className="h-4 w-4 text-cyan-400" />
-                Varnesh Automation Pipeline • Lead-to-Invoice Workflow
+                How Automation Works For You (Behind the Scenes)
               </div>
-              <span className="rounded-full bg-emerald-500/15 px-3 py-0.5 font-mono text-[11px] text-emerald-300">
-                Running 24/7 • 0 Errors
+              <span className="rounded-full bg-emerald-500/15 px-3 py-0.5 text-[11px] font-medium text-emerald-300">
+                Works 24/7 Automatically
               </span>
             </div>
 
             <div className="p-6">
-              {/* Visual Workflow Nodes */}
               <div className="grid gap-4 md:grid-cols-4">
                 {[
                   {
-                    step: '01 • Trigger',
-                    title: 'New Website / Ad Lead',
-                    desc: 'Customer submits form or sends a WhatsApp message.',
+                    step: 'Step 1',
+                    title: 'Customer Messages You',
+                    desc: 'Someone fills out your website form or messages you on WhatsApp.',
                     icon: Zap,
-                    badge: 'Instant < 1s',
+                    badge: 'Happens instantly',
                   },
                   {
-                    step: '02 • AI Qualification',
-                    title: 'Smart AI Triage Bot',
-                    desc: 'Replies on WhatsApp, answers FAQs, and qualifies budget.',
+                    step: 'Step 2',
+                    title: 'Auto Welcome Reply',
+                    desc: 'They immediately get a polite reply with your prices or booking link.',
                     icon: MessageSquare,
-                    badge: 'Auto-Reply',
+                    badge: 'No waiting',
                   },
                   {
-                    step: '03 • CRM & Calendar',
-                    title: 'Sync CRM & Book Slot',
-                    desc: 'Saves lead to HubSpot/Sheets & sends calendar invite.',
+                    step: 'Step 3',
+                    title: 'Saved to Your List',
+                    desc: 'Their name, number, and request are saved neatly in your sheet or app.',
                     icon: Bell,
-                    badge: 'Slack Alerted',
+                    badge: 'You get an alert',
                   },
                   {
-                    step: '04 • Billing',
-                    title: 'Auto Invoice & Payment',
-                    desc: 'Generates PDF invoice + Razorpay/Stripe payment link.',
+                    step: 'Step 4',
+                    title: 'Bill & Reminder Sent',
+                    desc: 'Once booked, a receipt and appointment reminder go out automatically.',
                     icon: ShoppingCart,
-                    badge: 'Paid & Synced',
+                    badge: 'Zero manual work',
                   },
                 ].map((node) => {
                   const Icon = node.icon;
@@ -267,14 +260,14 @@ export const MockupShowcase: React.FC = () => {
                       className="flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-900/70 p-4"
                     >
                       <div>
-                        <div className="flex items-center justify-between font-mono text-[11px] text-cyan-400">
+                        <div className="flex items-center justify-between text-[11px] font-semibold text-cyan-400">
                           <span>{node.step}</span>
                           <Icon className="h-4 w-4" />
                         </div>
                         <h4 className="mt-3 text-sm font-bold text-white">{node.title}</h4>
                         <p className="mt-1.5 text-xs leading-relaxed text-slate-400">{node.desc}</p>
                       </div>
-                      <div className="mt-4 border-t border-slate-800 pt-2.5 font-mono text-[11px] text-emerald-400">
+                      <div className="mt-4 border-t border-slate-800 pt-2.5 text-[11px] font-medium text-emerald-400">
                         ✓ {node.badge}
                       </div>
                     </div>
@@ -284,36 +277,37 @@ export const MockupShowcase: React.FC = () => {
 
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-800 bg-slate-950/70 px-5 py-4 text-xs">
                 <div className="text-slate-300">
-                  <span className="font-semibold text-white">Result:</span> Zero missed leads,
-                  instant customer follow-up, and <span className="text-cyan-300">320+ hours saved</span> every month.
+                  <span className="font-semibold text-white">The Result:</span> You never lose a
+                  customer because of a slow reply, and you save{' '}
+                  <span className="text-cyan-300">10+ hours every week</span>.
                 </div>
-                <span className="font-mono text-emerald-400">n8n • Make • Zapier • Custom APIs</span>
+                <span className="font-medium text-emerald-400">Works with WhatsApp, Gmail &amp; Sheets</span>
               </div>
             </div>
           </div>
         )}
 
-        {/* MOCKUP 3: Mobile & Web App */}
+        {/* EXAMPLE 3: Mobile App */}
         {view === 'app' && (
           <div className="mt-10 flex flex-col items-center justify-center gap-8 rounded-2xl border border-slate-800 bg-[#0b1120] p-8 lg:flex-row lg:p-12">
             {/* Phone Frame */}
             <div className="w-full max-w-[330px] rounded-[2.5rem] border-[6px] border-slate-800 bg-[#050811] p-4 shadow-[0_25px_70px_rgba(0,0,0,0.9)]">
               <div className="mx-auto mb-4 h-1.5 w-20 rounded-full bg-slate-800" />
               <div className="flex items-center justify-between text-xs text-slate-400">
-                <span className="font-mono font-semibold text-white">Varnesh Client App</span>
-                <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] text-emerald-300">
-                  iOS &amp; Android
+                <span className="font-semibold text-white">Your Business App</span>
+                <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-medium text-emerald-300">
+                  iPhone &amp; Android
                 </span>
               </div>
 
               <div className="mt-4 rounded-2xl border border-cyan-500/30 bg-cyan-500/10 p-4">
                 <div className="flex items-center gap-2 text-xs font-semibold text-cyan-300">
                   <Sparkles className="h-4 w-4" />
-                  Live Booking &amp; Order Action
+                  New Customer Booking
                 </div>
                 <p className="mt-2 text-xs leading-relaxed text-slate-300">
-                  New service request <span className="font-mono text-white">#VS-2048</span> is
-                  scheduled for Today, 4:00 PM. Confirm slot and notify customer?
+                  Rahul booked a visit for <span className="font-semibold text-white">Today at 4:00 PM</span>.
+                  Tap below to confirm and send him a message.
                 </p>
                 <div className="mt-4 grid grid-cols-2 gap-2">
                   <button
@@ -337,42 +331,41 @@ export const MockupShowcase: React.FC = () => {
 
               <div className="mt-4 space-y-2.5 text-xs">
                 <div className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/70 px-3.5 py-3">
-                  <span className="text-slate-300">Push Notification Delivery</span>
-                  <span className="font-mono font-semibold text-cyan-300">99.8%</span>
+                  <span className="text-slate-300">Today&apos;s Bookings</span>
+                  <span className="font-semibold text-cyan-300">14 Completed</span>
                 </div>
                 <div className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/70 px-3.5 py-3">
-                  <span className="text-slate-300">Payment Gateway</span>
-                  <span className="font-mono font-semibold text-emerald-400">UPI / Stripe Live</span>
+                  <span className="text-slate-300">Online Payments</span>
+                  <span className="font-semibold text-emerald-400">UPI &amp; Cards Ready</span>
                 </div>
               </div>
             </div>
 
-            {/* Mobile App Specs */}
+            {/* App Explanation */}
             <div className="max-w-md space-y-4">
-              <span className="rounded-full border border-cyan-400/25 bg-cyan-400/10 px-3 py-1 font-mono text-xs text-cyan-300">
-                iOS, Android &amp; Web Dashboards
+              <span className="rounded-full border border-cyan-400/25 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-300">
+                Simple Phone &amp; Computer Apps
               </span>
               <h3 className="text-2xl font-bold text-white">
-                Custom Mobile &amp; Web Applications
+                Easy for Your Customers. Easy for You.
               </h3>
               <p className="text-sm leading-relaxed text-slate-400">
-                We build sleek customer apps, booking platforms, and internal admin dashboards that
-                work seamlessly across phones and browsers. Click{' '}
-                <strong className="text-slate-200">Confirm</strong> on the phone mockup to test the
-                interactive state.
+                We build clean, simple apps where your customers can book, order, and pay—and you
+                can manage everything from your phone. Try tapping{' '}
+                <strong className="text-slate-200">Confirm</strong> on the phone screen!
               </p>
               <ul className="space-y-2 text-sm text-slate-300">
                 <li className="flex items-center gap-2">
                   <Check className="h-4 w-4 text-cyan-400" />
-                  Single codebase for iOS, Android &amp; Web
+                  Works on both iPhone and Android phones
                 </li>
                 <li className="flex items-center gap-2">
                   <Check className="h-4 w-4 text-cyan-400" />
-                  Real-time order tracking, chat &amp; push alerts
+                  Instant phone notifications for new orders
                 </li>
                 <li className="flex items-center gap-2">
                   <Check className="h-4 w-4 text-cyan-400" />
-                  Integrated UPI, Razorpay &amp; Stripe payments
+                  Accepts UPI, cards, and online payments safely
                 </li>
               </ul>
             </div>

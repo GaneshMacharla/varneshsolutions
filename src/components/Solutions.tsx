@@ -11,51 +11,51 @@ import {
 const solutions = [
   {
     icon: Globe,
-    title: 'Custom Websites & Landing Pages',
+    title: 'Websites That Win Customers',
     description:
-      'Ultra-fast, responsive business websites, SaaS marketing sites, and brand experiences crafted for SEO, trust, and high lead conversion.',
-    stack: ['React / Next.js', 'Tailwind CSS', 'SEO', 'Vercel Edge'],
-    metric: '99/100 Speed Score',
+      'Clean, modern websites for your business that load fast on phones, show up on Google, and make it easy for people to call or message you.',
+    highlights: ['Mobile Friendly', 'Google Ready', 'Fast Loading', 'Easy to Update'],
+    metric: 'Looks Great Everywhere',
   },
   {
     icon: Workflow,
-    title: 'Business Workflow Automations',
+    title: 'Time-Saving Automations',
     description:
-      'End-to-end process automation connecting your forms, CRM, WhatsApp, email, invoicing, and spreadsheets—running 24/7 with zero manual work.',
-    stack: ['n8n / Make', 'Zapier', 'Webhooks', 'Custom APIs'],
-    metric: '300+ Hours Saved/Mo',
+      'We connect your website, WhatsApp, email, and spreadsheets so leads are replied to, saved, and followed up with automatically—no manual copy-pasting.',
+    highlights: ['WhatsApp Sync', 'Auto Emails', 'Sheet Updates', 'Zero Manual Work'],
+    metric: 'Saves 10+ Hrs / Week',
   },
   {
     icon: Smartphone,
-    title: 'Mobile Apps (iOS & Android)',
+    title: 'Phone Apps (iPhone & Android)',
     description:
-      'Smooth, native-grade mobile applications for customer bookings, e-commerce, loyalty, and field operations—published to both stores.',
-    stack: ['React Native', 'Flutter', 'Push Alerts', 'App Store / Play'],
-    metric: '4.9★ Store Quality',
+      'Want your customers to book appointments, order products, or check updates from their phone? We build simple, smooth apps for both iOS and Android.',
+    highlights: ['iPhone & Android', 'Push Alerts', 'Easy Booking', 'Store Publishing'],
+    metric: 'In Your Customers’ Pocket',
   },
   {
     icon: Layers,
-    title: 'Web Apps & Client Portals',
+    title: 'Custom Dashboards & Portals',
     description:
-      'Custom SaaS platforms, internal admin dashboards, and customer portals with secure login, role permissions, and real-time analytics.',
-    stack: ['TypeScript', 'Node.js', 'PostgreSQL', 'Auth & Billing'],
-    metric: 'Built for Scale',
+      'One private place for you and your team to see orders, customer details, staff tasks, and daily earnings—without messy spreadsheets.',
+    highlights: ['Team Logins', 'Live Reports', 'Customer Portal', 'Simple Controls'],
+    metric: 'Everything in One Place',
   },
   {
     icon: Bot,
-    title: 'AI Chatbots & Lead Assistants',
+    title: '24/7 Smart Chat Assistants',
     description:
-      'Smart WhatsApp and website AI assistants that answer customer questions, qualify leads, book appointments, and sync directly to your CRM.',
-    stack: ['AI Agents', 'WhatsApp API', 'RAG Knowledge', '24/7 Triage'],
-    metric: '3.2x Faster Response',
+      'A friendly chat helper on your website or WhatsApp that answers common customer questions, shares prices, and books appointments even at midnight.',
+    highlights: ['Instant Replies', 'Answers FAQs', 'Books Calls', 'Never Sleeps'],
+    metric: 'Never Miss a Lead',
   },
   {
     icon: ShoppingBag,
-    title: 'E-Commerce & Payment Systems',
+    title: 'Online Stores & Payments',
     description:
-      'Conversion-focused online stores with Razorpay/Stripe checkout, automated order notifications, inventory sync, and GST/invoice generation.',
-    stack: ['Shopify / Custom', 'Stripe / Razorpay', 'Order Sync', 'Analytics'],
-    metric: 'Zero-Friction Checkout',
+      'Start selling online with a clean product catalog, shopping cart, and instant payments via UPI, debit/credit cards, or net banking.',
+    highlights: ['UPI & Cards', 'Order Tracking', 'Auto Invoices', 'Stock Alerts'],
+    metric: 'Sell Online 24/7',
   },
 ];
 
@@ -65,14 +65,14 @@ export const Solutions: React.FC = () => {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-cyan-400">
-            What We Provide
+            What We Do
           </span>
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-            Websites, Automations &amp; Apps — Engineered Under One Roof.
+            Everything You Need to Grow Online — In Plain English.
           </h2>
           <p className="mt-4 text-base text-slate-400">
-            Whether you need a flagship website, automated daily operations, or a custom mobile and
-            web app, we deliver complete digital systems tailored to your business.
+            No confusing tech talk. Tell us what problem you want to solve, and we will build the
+            right website, automation, or app to fix it.
           </p>
         </div>
 
@@ -89,7 +89,7 @@ export const Solutions: React.FC = () => {
                     <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-400/10 text-cyan-300">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <span className="font-mono text-[11px] font-medium text-emerald-400">
+                    <span className="text-xs font-semibold text-emerald-400">
                       {item.metric}
                     </span>
                   </div>
@@ -103,12 +103,12 @@ export const Solutions: React.FC = () => {
                 </div>
 
                 <div className="mt-6 flex flex-wrap gap-2 border-t border-slate-800/80 pt-4">
-                  {item.stack.map((tech) => (
+                  {item.highlights.map((tag) => (
                     <span
-                      key={tech}
-                      className="rounded-md border border-slate-800 bg-slate-950/80 px-2.5 py-1 font-mono text-[11px] text-slate-300"
+                      key={tag}
+                      className="rounded-md border border-slate-800 bg-slate-950/80 px-2.5 py-1 text-[11px] font-medium text-slate-300"
                     >
-                      {tech}
+                      {tag}
                     </span>
                   ))}
                 </div>

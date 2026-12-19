@@ -4,48 +4,48 @@ import { Quote } from 'lucide-react';
 const steps = [
   {
     num: '01',
-    title: 'Discovery & Architecture',
+    title: 'Free 15-Min Chat',
     detail:
-      '2-week technical blueprint covering threat modeling, cloud topology, AI feasibility, and fixed-milestone roadmap.',
+      'Tell us about your business and what you want to achieve—no technical words needed.',
   },
   {
     num: '02',
-    title: 'Rapid Prototyping',
+    title: 'See a Visual Preview',
     detail:
-      'Interactive UI mockups and working vertical-slice APIs in production-like sandboxes within 14 days.',
+      'We show you a clear design and a fixed price before we start building, so there are zero surprises.',
   },
   {
     num: '03',
-    title: 'Production Engineering',
+    title: 'We Build Everything',
     detail:
-      'CI/CD-automated sprints with 90%+ test coverage, OpenTelemetry tracing, and bi-weekly executive demos.',
+      'We create your website, set up your automations, or build your app and test every button.',
   },
   {
     num: '04',
-    title: '24/7 SRE & Scale',
+    title: 'Launch & Ongoing Help',
     detail:
-      'Dedicated reliability engineers, FinOps cost tuning, and continuous model evaluation post-launch.',
+      'We put everything live, show you how easy it is to use, and stay available whenever you need updates.',
   },
 ];
 
 const testimonials = [
   {
     quote:
-      'Varnesh Solutions cut our global payment latency in half while reducing AWS spend by 42%. Their principal engineers operated like an extension of our founding team.',
-    author: 'Elena Rostova',
-    role: 'VP of Engineering, NexaFin Global',
+      'They explained everything in plain language and built us a clean website that started bringing in customer calls the very first week.',
+    author: 'Ramesh Nair',
+    role: 'Founder, UrbanHomes Interiors',
   },
   {
     quote:
-      'Their HIPAA-compliant RAG architecture passed our security audit on the first review and saved our clinicians over 1,200 hours a month.',
-    author: 'Dr. Vikram Mehta',
-    role: 'Chief Digital Officer, AetherHealth',
+      'Our WhatsApp and appointment reminders now run automatically. My staff saves at least two hours every single day.',
+    author: 'Dr. Priya Sharma',
+    role: 'Director, AetherCare Clinic',
   },
   {
     quote:
-      'From custom brand UI mockups to Kubernetes GitOps, Varnesh delivered a cohesive platform six weeks ahead of our board deadline.',
-    author: 'Marcus Vance',
-    role: 'CTO, Kinetix Supply Chain',
+      'Our customers love how easy our new mobile booking app is to use. Varnesh Solutions handled everything from design to launch.',
+    author: 'Karthik Reddy',
+    role: 'Owner, Kinetix Home Services',
   },
 ];
 
@@ -55,10 +55,10 @@ export const ProcessAndTestimonials: React.FC = () => {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-cyan-400">
-            Delivery Methodology
+            How It Works
           </span>
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-            From Architecture Blueprint to 99.99% Production.
+            Four Simple Steps From Idea to Launch.
           </h2>
         </div>
 
@@ -68,7 +68,7 @@ export const ProcessAndTestimonials: React.FC = () => {
               key={s.num}
               className="rounded-2xl border border-slate-800/80 bg-slate-900/40 p-6"
             >
-              <span className="font-mono text-xs font-bold text-cyan-400">{s.num}</span>
+              <span className="font-mono text-xs font-bold text-cyan-400">STEP {s.num}</span>
               <h3 className="mt-3 text-lg font-bold text-white">{s.title}</h3>
               <p className="mt-2.5 text-sm leading-relaxed text-slate-400">{s.detail}</p>
             </div>

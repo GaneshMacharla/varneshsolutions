@@ -3,39 +3,39 @@ import { ArrowUpRight } from 'lucide-react';
 
 const cases = [
   {
-    client: 'NexaRetail Studio',
-    industry: 'Website & E-Commerce',
-    title: 'High-Converting Brand Website & Storefront',
+    client: 'Retail & Online Store',
+    industry: 'Website + Online Shop',
+    title: 'From Zero Website to 3x More Monthly Orders',
     summary:
-      'Designed and launched a custom React storefront with sub-second page loads, technical SEO, and integrated Razorpay/Stripe checkout.',
+      'Built a fast, mobile-friendly shopping website where customers can browse products, pay via UPI or card, and get instant WhatsApp order updates.',
     metrics: [
-      { label: 'Load Speed', value: '0.42 s' },
-      { label: 'Sales Lift', value: '+3.1x' },
-      { label: 'Lighthouse', value: '99 / 100' },
+      { label: 'Opens In', value: '< 1 sec' },
+      { label: 'More Orders', value: '3x' },
+      { label: 'Phone Friendly', value: '100%' },
     ],
   },
   {
-    client: 'AetherCare Clinics',
-    industry: 'Business Automation',
-    title: 'WhatsApp Lead Bot & Appointment Automation',
+    client: 'Health & Dental Clinic',
+    industry: 'WhatsApp Automation',
+    title: 'Automatic Appointment Booking & Reminders',
     summary:
-      'Automated patient inquiries, appointment booking, CRM updates, and reminder messages—eliminating manual front-desk follow-ups.',
+      'Set up an automatic WhatsApp assistant that answers patient questions, books clinic slots, and sends visit reminders—saving hours of reception work.',
     metrics: [
-      { label: 'Time Saved', value: '240 hrs/mo' },
-      { label: 'Reply Speed', value: '< 3 sec' },
-      { label: 'No-Shows Cut', value: '-58%' },
+      { label: 'Time Saved', value: '2 hrs/day' },
+      { label: 'Reply Time', value: 'Instant' },
+      { label: 'Missed Visits', value: '-58%' },
     ],
   },
   {
-    client: 'Kinetix Services',
-    industry: 'Mobile & Web App',
-    title: 'On-Demand Customer Booking App & Admin Portal',
+    client: 'Home Services Company',
+    industry: 'Mobile & Owner App',
+    title: 'One-Tap Customer Booking & Staff App',
     summary:
-      'Built an iOS & Android customer booking app paired with a real-time dispatch and invoicing web dashboard.',
+      'Created a simple phone app for customers to book home visits and track arrival, plus an owner screen to assign jobs and collect payments.',
     metrics: [
-      { label: 'App Rating', value: '4.9 ★' },
-      { label: 'Active Users', value: '45,000+' },
-      { label: 'Crash-Free', value: '99.96%' },
+      { label: 'User Rating', value: '4.9 ★' },
+      { label: 'Works On', value: 'iOS + Android' },
+      { label: 'Happy Clients', value: '45,000+' },
     ],
   },
 ];
@@ -47,17 +47,17 @@ export const CaseStudies: React.FC = () => {
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
             <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-cyan-400">
-              Verified Outcomes
+              Real Results
             </span>
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-              Real Results Across Websites, Automations &amp; Apps.
+              How We Help Businesses Like Yours Every Day.
             </h2>
           </div>
           <a
             href="#contact"
             className="inline-flex items-center gap-1 text-sm font-semibold text-cyan-300 hover:text-cyan-200"
           >
-            Request Project Demo
+            Ask About Your Business
             <ArrowUpRight className="h-4 w-4" />
           </a>
         </div>
@@ -71,7 +71,7 @@ export const CaseStudies: React.FC = () => {
               <div>
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold text-cyan-300">{c.client}</span>
-                  <span className="font-mono text-slate-500">{c.industry}</span>
+                  <span className="text-slate-400">{c.industry}</span>
                 </div>
                 <h3 className="mt-4 text-xl font-bold text-white">{c.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-slate-400">{c.summary}</p>

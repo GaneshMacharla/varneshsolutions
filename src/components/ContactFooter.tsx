@@ -6,7 +6,7 @@ export const ContactFooter: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [track, setTrack] = useState('Custom Website');
+  const [track, setTrack] = useState('A Website for My Business');
   const [brief, setBrief] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -23,14 +23,14 @@ export const ContactFooter: React.FC = () => {
             {/* Left Info */}
             <div className="lg:col-span-5">
               <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-cyan-400">
-                Start an Engagement
+                Let&apos;s Talk
               </span>
               <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-                Ready to Architect Your Next Flagship System?
+                Ready to Build Your Website, Automation, or App?
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-slate-400">
-                Book a 45-minute technical discovery session with a Varnesh Solutions Principal
-                Architect. Receive a custom architecture &amp; cost estimate within 72 hours.
+                Send us a quick message or call us directly. We&apos;ll listen to what you need,
+                explain everything simply, and give you a clear plan and price.
               </p>
 
               <div className="mt-8 space-y-4 text-sm text-slate-300">
@@ -50,24 +50,24 @@ export const ContactFooter: React.FC = () => {
                 </a>
                 <div className="flex items-center gap-3">
                   <MapPin className="h-4 w-4 text-cyan-400" />
-                  <span>Bengaluru • San Francisco • London</span>
+                  <span>Available Worldwide • Remote &amp; On-Call Support</span>
                 </div>
               </div>
             </div>
 
-            {/* Right Interactive Form */}
+            {/* Right Simple Contact Form */}
             <div className="lg:col-span-7">
               <div className="rounded-2xl border border-slate-800 bg-[#0b1120] p-6 sm:p-8">
                 {submitted ? (
                   <div className="py-10 text-center">
                     <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-400" />
                     <h3 className="mt-4 text-xl font-bold text-white">
-                      Architecture Request Received
+                      Thanks, {name}! We Got Your Message.
                     </h3>
                     <p className="mx-auto mt-2 max-w-md text-sm text-slate-400">
-                      Thank you, <span className="text-white">{name}</span>. A Principal Architect
-                      for <span className="text-cyan-300">{track}</span> will reach out to{' '}
-                      <span className="text-white">{email}</span> within 1 business day.
+                      We will reply to <span className="text-white">{email}</span> within 24 hours
+                      to discuss <span className="text-cyan-300">{track}</span>. Need it sooner?
+                      Call us at <span className="text-white">9347973942</span>.
                     </p>
                     <button
                       type="button"
@@ -79,7 +79,7 @@ export const ContactFooter: React.FC = () => {
                       }}
                       className="mt-6 rounded-xl border border-slate-700 px-4 py-2 text-xs font-semibold text-slate-300 hover:text-white"
                     >
-                      Submit Another Inquiry
+                      Send Another Message
                     </button>
                   </div>
                 ) : (
@@ -87,27 +87,27 @@ export const ContactFooter: React.FC = () => {
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div>
                         <label className="mb-1.5 block text-xs font-medium text-slate-300">
-                          Full Name *
+                          Your Name *
                         </label>
                         <input
                           type="text"
                           required
                           value={name}
                           onChange={(e) => setName(e.target.value)}
-                          placeholder="Aarav Sharma"
+                          placeholder="e.g. Rahul Verma"
                           className="w-full rounded-xl border border-slate-800 bg-slate-950/80 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
                         />
                       </div>
                       <div>
                         <label className="mb-1.5 block text-xs font-medium text-slate-300">
-                          Work Email *
+                          Your Email or Phone *
                         </label>
                         <input
-                          type="email"
+                          type="text"
                           required
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
-                          placeholder="aarav@company.com"
+                          placeholder="you@example.com or 9876543210"
                           className="w-full rounded-xl border border-slate-800 bg-slate-950/80 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
                         />
                       </div>
@@ -115,30 +115,30 @@ export const ContactFooter: React.FC = () => {
 
                     <div>
                       <label className="mb-1.5 block text-xs font-medium text-slate-300">
-                        What Do You Need?
+                        What Do You Want to Build?
                       </label>
                       <select
                         value={track}
                         onChange={(e) => setTrack(e.target.value)}
                         className="w-full rounded-xl border border-slate-800 bg-slate-950/80 px-4 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none"
                       >
-                        <option>Custom Website</option>
-                        <option>Business Workflow Automations</option>
-                        <option>Mobile &amp; Web App</option>
-                        <option>AI Chatbot &amp; CRM Integration</option>
-                        <option>Complete Digital Suite (Website + Automation + App)</option>
+                        <option>A Website for My Business</option>
+                        <option>Automations to Save Daily Time</option>
+                        <option>A Mobile or Web App</option>
+                        <option>A WhatsApp / Website Chat Assistant</option>
+                        <option>Website + Automations + App Together</option>
                       </select>
                     </div>
 
                     <div>
                       <label className="mb-1.5 block text-xs font-medium text-slate-300">
-                        Project Brief &amp; Timeline
+                        Tell Us About Your Idea (In Your Own Words)
                       </label>
                       <textarea
                         rows={3}
                         value={brief}
                         onChange={(e) => setBrief(e.target.value)}
-                        placeholder="Tell us about your current architecture, scale targets, and timeline..."
+                        placeholder="e.g. I run a clinic and want a website where patients can book appointments and get WhatsApp reminders..."
                         className="w-full rounded-xl border border-slate-800 bg-slate-950/80 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
                       />
                     </div>
@@ -147,7 +147,7 @@ export const ContactFooter: React.FC = () => {
                       type="submit"
                       className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-600 px-6 py-3 text-sm font-semibold text-slate-950 shadow-[0_0_24px_rgba(34,211,238,0.25)] transition hover:brightness-110"
                     >
-                      Request Architecture Consultation
+                      Get My Free Plan &amp; Quote
                       <Send className="h-4 w-4" />
                     </button>
                   </form>
@@ -163,7 +163,7 @@ export const ContactFooter: React.FC = () => {
           <div>
             <Logo size={34} />
             <p className="mt-3 text-xs text-slate-500">
-              © {new Date().getFullYear()} Varnesh Solutions Pvt. Ltd. All rights reserved. •{' '}
+              © {new Date().getFullYear()} Varnesh Solutions. All rights reserved. •{' '}
               <a href="mailto:ganeshmacharla2020@gmail.com" className="hover:text-cyan-300">
                 ganeshmacharla2020@gmail.com
               </a>{' '}
@@ -175,13 +175,16 @@ export const ContactFooter: React.FC = () => {
           </div>
           <div className="flex flex-wrap gap-6 text-xs text-slate-400">
             <a href="#solutions" className="hover:text-cyan-300">
-              Solutions
+              What We Do
             </a>
             <a href="#mockups" className="hover:text-cyan-300">
-              Mockups
+              Examples
             </a>
             <a href="#case-studies" className="hover:text-cyan-300">
-              Case Studies
+              Results
+            </a>
+            <a href="#process" className="hover:text-cyan-300">
+              How It Works
             </a>
             <a href="#contact" className="hover:text-cyan-300">
               Contact
