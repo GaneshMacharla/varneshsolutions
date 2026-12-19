@@ -6,6 +6,7 @@ import { MockupShowcase } from './components/MockupShowcase';
 import { Navbar } from './components/Navbar';
 import { ProcessAndTestimonials } from './components/ProcessAndTestimonials';
 import { Solutions } from './components/Solutions';
+import { Visualizations } from './components/Visualizations';
 import { WhatsAppButton } from './components/WhatsAppButton';
 
 export function App() {
@@ -19,6 +20,9 @@ export function App() {
         </FadeSection>
         <FadeSection>
           <MockupShowcase />
+        </FadeSection>
+        <FadeSection>
+          <Visualizations />
         </FadeSection>
         <FadeSection>
           <CaseStudies />
