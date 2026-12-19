@@ -1,61 +1,61 @@
 import React from 'react';
 import {
-  BrainCircuit,
-  CloudCog,
-  Code2,
-  Database,
-  Gauge,
-  ShieldCheck,
+  Bot,
+  Globe,
+  Layers,
+  ShoppingBag,
+  Smartphone,
+  Workflow,
 } from 'lucide-react';
 
 const solutions = [
   {
-    icon: CloudCog,
-    title: 'Cloud & Kubernetes Platforms',
+    icon: Globe,
+    title: 'Custom Websites & Landing Pages',
     description:
-      'Multi-region AWS, GCP, and Azure foundations engineered with Terraform, ArgoCD GitOps, and automated disaster recovery.',
-    stack: ['Terraform', 'EKS / GKE', 'Istio', 'ArgoCD'],
-    metric: '99.99% Uptime SLA',
+      'Ultra-fast, responsive business websites, SaaS marketing sites, and brand experiences crafted for SEO, trust, and high lead conversion.',
+    stack: ['React / Next.js', 'Tailwind CSS', 'SEO', 'Vercel Edge'],
+    metric: '99/100 Speed Score',
   },
   {
-    icon: BrainCircuit,
-    title: 'Enterprise AI & Agentic Systems',
+    icon: Workflow,
+    title: 'Business Workflow Automations',
     description:
-      'Production-grade RAG pipelines, custom model fine-tuning, tool-calling agents, and deterministic PII guardrails.',
-    stack: ['LangGraph', 'vLLM', 'pgvector', 'OpenAI / Gemini'],
-    metric: '3.4x Workflow Velocity',
+      'End-to-end process automation connecting your forms, CRM, WhatsApp, email, invoicing, and spreadsheets—running 24/7 with zero manual work.',
+    stack: ['n8n / Make', 'Zapier', 'Webhooks', 'Custom APIs'],
+    metric: '300+ Hours Saved/Mo',
   },
   {
-    icon: Code2,
-    title: 'Full-Stack Product Engineering',
+    icon: Smartphone,
+    title: 'Mobile Apps (iOS & Android)',
     description:
-      'High-craft web and mobile applications built with strict type safety, edge rendering, and sub-100ms user interactions.',
-    stack: ['React 19', 'Next.js', 'TypeScript', 'Go / Node'],
-    metric: '98+ Lighthouse Score',
+      'Smooth, native-grade mobile applications for customer bookings, e-commerce, loyalty, and field operations—published to both stores.',
+    stack: ['React Native', 'Flutter', 'Push Alerts', 'App Store / Play'],
+    metric: '4.9★ Store Quality',
   },
   {
-    icon: Database,
-    title: 'Real-Time Data & Lakehouses',
+    icon: Layers,
+    title: 'Web Apps & Client Portals',
     description:
-      'Streaming event architectures and governed analytics lakehouses that turn terabytes of raw telemetry into instant decisions.',
-    stack: ['Kafka', 'Snowflake', 'dbt', 'Apache Iceberg'],
-    metric: '1.2M Events / sec',
+      'Custom SaaS platforms, internal admin dashboards, and customer portals with secure login, role permissions, and real-time analytics.',
+    stack: ['TypeScript', 'Node.js', 'PostgreSQL', 'Auth & Billing'],
+    metric: 'Built for Scale',
   },
   {
-    icon: ShieldCheck,
-    title: 'Zero-Trust Cybersecurity',
+    icon: Bot,
+    title: 'AI Chatbots & Lead Assistants',
     description:
-      'End-to-end IAM hardening, automated SAST/DAST gates, hardware-backed secrets management, and SOC2 / ISO 27001 readiness.',
-    stack: ['Vault', 'OPA', 'Cloudflare WAF', 'Snyk'],
-    metric: 'Zero Critical CVEs',
+      'Smart WhatsApp and website AI assistants that answer customer questions, qualify leads, book appointments, and sync directly to your CRM.',
+    stack: ['AI Agents', 'WhatsApp API', 'RAG Knowledge', '24/7 Triage'],
+    metric: '3.2x Faster Response',
   },
   {
-    icon: Gauge,
-    title: 'DevOps & FinOps Optimization',
+    icon: ShoppingBag,
+    title: 'E-Commerce & Payment Systems',
     description:
-      'CI/CD pipeline acceleration, spot/GPU autoscaling, and unit-economics observability that eliminate wasted cloud spend.',
-    stack: ['GitHub Actions', 'OpenTelemetry', 'Kubecost', 'Grafana'],
-    metric: '42% Avg. Cost Saved',
+      'Conversion-focused online stores with Razorpay/Stripe checkout, automated order notifications, inventory sync, and GST/invoice generation.',
+    stack: ['Shopify / Custom', 'Stripe / Razorpay', 'Order Sync', 'Analytics'],
+    metric: 'Zero-Friction Checkout',
   },
 ];
 
@@ -65,14 +65,14 @@ export const Solutions: React.FC = () => {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-cyan-400">
-            Core Capabilities
+            What We Provide
           </span>
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-            Full-Spectrum Technology Solutions, Built for Production.
+            Websites, Automations &amp; Apps — Engineered Under One Roof.
           </h2>
           <p className="mt-4 text-base text-slate-400">
-            From foundational cloud infrastructure to autonomous AI workflows, every engagement is
-            staffed by principal architects and shipped with measurable SLAs.
+            Whether you need a flagship website, automated daily operations, or a custom mobile and
+            web app, we deliver complete digital systems tailored to your business.
           </p>
         </div>
 

@@ -3,15 +3,15 @@ import {
   Activity,
   ArrowRight,
   CheckCircle2,
-  Cpu,
   Globe2,
-  Lock,
   Play,
   Server,
+  Smartphone,
   Sparkles,
+  Workflow,
 } from 'lucide-react';
 
-type HeroTab = 'cloud' | 'ai' | 'security';
+type HeroTab = 'websites' | 'automations' | 'apps';
 
 const tabContent: Record<
   HeroTab,
@@ -24,67 +24,67 @@ const tabContent: Record<
     logs: string[];
   }
 > = {
-  cloud: {
-    badge: 'Multi-Region Kubernetes Mesh • Live',
-    metric1: { label: 'Global Uptime', value: '99.998%', delta: '+0.04% SLA' },
-    metric2: { label: 'P95 Edge Latency', value: '18.4 ms', delta: '-34% vs Q3' },
-    metric3: { label: 'Active Pods', value: '1,420', delta: 'Auto-scaled' },
+  websites: {
+    badge: 'High-Converting Websites • Live Edge',
+    metric1: { label: 'Lighthouse Speed', value: '99 / 100', delta: 'Core Web Vitals' },
+    metric2: { label: 'Avg. Load Time', value: '0.42 s', delta: 'Global CDN' },
+    metric3: { label: 'Lead Conversion', value: '+3.2x', delta: 'SEO + UI/UX' },
     nodes: [
-      { name: 'eks-us-east-prod-01', region: 'Virginia, US', load: '41%', status: 'Healthy' },
-      { name: 'gke-eu-central-02', region: 'Frankfurt, DE', load: '36%', status: 'Healthy' },
-      { name: 'eks-ap-south-03', region: 'Mumbai, IN', load: '52%', status: 'Healthy' },
+      { name: 'brand-flagship-site', region: 'Custom React / Next.js', load: '99 Perf', status: 'Live' },
+      { name: 'ecommerce-storefront', region: 'Stripe / Razorpay Ready', load: '0.4s LCP', status: 'Active' },
+      { name: 'seo-landing-engine', region: 'Schema & Analytics', load: '100 SEO', status: 'Indexed' },
     ],
     logs: [
-      '[14:42:09] gitops-sync: deployed v4.18.2 to prod-us-east (0 downtime)',
-      '[14:42:14] finops-agent: reclaimed 28 idle GPU nodes (-$4,120/mo)',
-      '[14:42:19] mesh-gateway: mTLS cert rotation completed across 42 services',
+      '[14:42:09] edge-deploy: published responsive storefront update (0 downtime)',
+      '[14:42:14] conversion-tracker: 38 qualified leads captured via hero CTA',
+      '[14:42:19] seo-crawler: sitemap & structured metadata synced across 24 pages',
     ],
   },
-  ai: {
-    badge: 'Enterprise RAG & Agentic Inference',
-    metric1: { label: 'Daily Inferences', value: '4.28M', delta: '+28% MoM' },
-    metric2: { label: 'Grounded Accuracy', value: '98.6%', delta: 'Verified' },
-    metric3: { label: 'Median TTFT', value: '210 ms', delta: 'vLLM Cluster' },
+  automations: {
+    badge: 'Smart Business Automations • 24/7',
+    metric1: { label: 'Tasks Automated', value: '48,500', delta: 'This Month' },
+    metric2: { label: 'Hours Saved', value: '320 hrs', delta: 'Per Team / Mo' },
+    metric3: { label: 'Sync Reliability', value: '99.9%', delta: 'Zero Manual Entry' },
     nodes: [
-      { name: 'rag-vector-cluster', region: 'pgvector + HNSW', load: '64%', status: 'Indexed' },
-      { name: 'agent-orchestrator', region: 'Tool-Use Sandbox', load: '48%', status: 'Active' },
-      { name: 'pii-guardrail-proxy', region: 'Zero-Leakage Filter', load: '22%', status: 'Enforced' },
+      { name: 'lead-to-crm-pipeline', region: 'Web Form -> WhatsApp + CRM', load: '1.2s', status: 'Running' },
+      { name: 'ai-support-responder', region: 'Email + Chat Triage', load: '94% Auto', status: 'Active' },
+      { name: 'invoice-billing-bot', region: 'Auto PDF + Payment Link', load: '24/7', status: 'Synced' },
     ],
     logs: [
-      '[14:42:05] eval-runner: hallucination score 0.004 (threshold < 0.02)',
-      '[14:42:11] agent-worker: resolved 142 Tier-2 support tickets autonomously',
-      '[14:42:18] vector-sync: ingested 12,400 Confluence & Jira docs in 4.1s',
+      '[14:42:05] whatsapp-bot: qualified 19 new inquiries & booked 7 demo calls',
+      '[14:42:11] crm-sync: updated HubSpot, Google Sheets & Slack in 410ms',
+      '[14:42:18] billing-flow: generated & emailed 14 GST/tax invoices automatically',
     ],
   },
-  security: {
-    badge: 'Zero-Trust & SOC2 Continuous Posture',
-    metric1: { label: 'Threats Blocked', value: '14,920', delta: 'Last 24h' },
-    metric2: { label: 'Compliance Score', value: '100%', delta: 'SOC2 + ISO' },
-    metric3: { label: 'Mean Patch Time', value: '11 min', delta: 'Automated' },
+  apps: {
+    badge: 'Custom Web & Mobile Apps • iOS & Android',
+    metric1: { label: 'App Store Rating', value: '4.9 ★', delta: 'iOS & Android' },
+    metric2: { label: 'Active Users', value: '125K+', delta: 'Real-Time Sync' },
+    metric3: { label: 'Crash-Free Rate', value: '99.96%', delta: 'Production' },
     nodes: [
-      { name: 'waf-edge-shield', region: 'Anycast L7', load: '19%', status: 'Protected' },
-      { name: 'vault-kms-enclave', region: 'HSM Hardware', load: '14%', status: 'Sealed' },
-      { name: 'iam-policy-auditor', region: 'Least-Privilege', load: '27%', status: 'Passing' },
+      { name: 'customer-mobile-app', region: 'iOS + Android (React Native)', load: '60 FPS', status: 'Published' },
+      { name: 'saas-admin-portal', region: 'Role-Based Dashboard', load: '18ms API', status: 'Live' },
+      { name: 'push-booking-engine', region: 'Live Order & Slot Tracking', load: 'Realtime', status: 'Healthy' },
     ],
     logs: [
-      '[14:42:02] soc2-monitor: 148/148 automated controls verified',
-      '[14:42:09] container-scan: 0 critical CVEs in release-2026.12.18',
-      '[14:42:16] zero-trust: ephemeral SSH session expired for deploy-bot',
+      '[14:42:02] app-release: v2.4.0 pushed to App Store & Google Play',
+      '[14:42:09] realtime-api: 1,840 concurrent mobile sessions connected',
+      '[14:42:16] push-service: delivered 9,420 order status alerts with 0 failures',
     ],
   },
 };
 
 const partners = [
-  'NexaFin Global',
-  'AetherHealth',
+  'NexaRetail',
+  'AetherCare',
   'Kinetix Logistics',
-  'OrbitalGrid',
+  'OrbitalDine',
   'VelocePay',
-  'SynapseBio',
+  'UrbanHomes',
 ];
 
 export const Hero: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<HeroTab>('cloud');
+  const [activeTab, setActiveTab] = useState<HeroTab>('websites');
   const current = tabContent[activeTab];
 
   return (
@@ -99,21 +99,21 @@ export const Hero: React.FC = () => {
           <div className="lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-400/10 px-3.5 py-1.5 text-xs font-medium text-cyan-300">
               <Sparkles className="h-3.5 w-3.5" />
-              <span>ISO 27001 Certified • Cloud, AI & Product Engineering</span>
+              <span>Websites • Business Automations • Web &amp; Mobile Apps</span>
             </div>
 
             <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.08]">
-              Engineering{' '}
+              We Build{' '}
               <span className="bg-gradient-to-r from-cyan-300 via-sky-400 to-indigo-400 bg-clip-text text-transparent">
-                Intelligent Systems
+                Websites, Automations &amp; Apps
               </span>{' '}
-              for Global Scale.
+              That Grow Your Business.
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              Varnesh Solutions partners with high-growth enterprises to architect resilient cloud
-              platforms, production AI agents, and category-defining digital products—delivered with
-              sub-20ms performance and zero-trust security.
+              Varnesh Solutions designs and engineers high-converting websites, 24/7 workflow
+              automations, and custom web &amp; mobile apps—helping ambitious brands launch faster,
+              eliminate manual work, and scale effortlessly.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -135,16 +135,16 @@ export const Hero: React.FC = () => {
 
             <div className="mt-10 grid grid-cols-3 gap-4 border-t border-slate-800/80 pt-8">
               <div>
-                <div className="font-display text-2xl font-bold text-white sm:text-3xl">140+</div>
-                <div className="mt-1 text-xs text-slate-400">Enterprise Launches</div>
+                <div className="font-display text-2xl font-bold text-white sm:text-3xl">120+</div>
+                <div className="mt-1 text-xs text-slate-400">Websites &amp; Apps Shipped</div>
               </div>
               <div>
-                <div className="font-display text-2xl font-bold text-cyan-300 sm:text-3xl">99.99%</div>
-                <div className="mt-1 text-xs text-slate-400">Production SLA</div>
+                <div className="font-display text-2xl font-bold text-cyan-300 sm:text-3xl">300+</div>
+                <div className="mt-1 text-xs text-slate-400">Hours Saved / Mo via Automation</div>
               </div>
               <div>
-                <div className="font-display text-2xl font-bold text-white sm:text-3xl">42%</div>
-                <div className="mt-1 text-xs text-slate-400">Avg. Cloud Cost Cut</div>
+                <div className="font-display text-2xl font-bold text-white sm:text-3xl">99.9%</div>
+                <div className="mt-1 text-xs text-slate-400">Uptime &amp; Client Satisfaction</div>
               </div>
             </div>
           </div>
@@ -159,12 +159,12 @@ export const Hero: React.FC = () => {
                   <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
                   <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
                   <span className="ml-2 font-mono text-[11px] text-slate-400">
-                    varnesh-ops://control-plane
+                    varnesh-studio://live-preview
                   </span>
                 </div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] text-emerald-300">
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-                  LIVE TELEMETRY
+                  ACTIVE SUITE
                 </span>
               </div>
 
@@ -172,46 +172,46 @@ export const Hero: React.FC = () => {
               <div className="mt-4 grid grid-cols-3 gap-2 rounded-xl bg-slate-950/70 p-1">
                 <button
                   type="button"
-                  onClick={() => setActiveTab('cloud')}
+                  onClick={() => setActiveTab('websites')}
                   className={`flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition ${
-                    activeTab === 'cloud'
+                    activeTab === 'websites'
                       ? 'bg-slate-800 text-cyan-300 shadow-sm'
                       : 'text-slate-400 hover:text-slate-200'
                   }`}
                 >
                   <Globe2 className="h-3.5 w-3.5" />
-                  Cloud Mesh
+                  Websites
                 </button>
                 <button
                   type="button"
-                  onClick={() => setActiveTab('ai')}
+                  onClick={() => setActiveTab('automations')}
                   className={`flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition ${
-                    activeTab === 'ai'
+                    activeTab === 'automations'
                       ? 'bg-slate-800 text-cyan-300 shadow-sm'
                       : 'text-slate-400 hover:text-slate-200'
                   }`}
                 >
-                  <Cpu className="h-3.5 w-3.5" />
-                  AI Agents
+                  <Workflow className="h-3.5 w-3.5" />
+                  Automations
                 </button>
                 <button
                   type="button"
-                  onClick={() => setActiveTab('security')}
+                  onClick={() => setActiveTab('apps')}
                   className={`flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition ${
-                    activeTab === 'security'
+                    activeTab === 'apps'
                       ? 'bg-slate-800 text-cyan-300 shadow-sm'
                       : 'text-slate-400 hover:text-slate-200'
                   }`}
                 >
-                  <Lock className="h-3.5 w-3.5" />
-                  Zero-Trust
+                  <Smartphone className="h-3.5 w-3.5" />
+                  Apps
                 </button>
               </div>
 
               {/* Active Badge */}
               <div className="mt-4 flex items-center justify-between text-xs">
                 <span className="font-mono text-cyan-300">{current.badge}</span>
-                <span className="text-slate-500">Region: Global Anycast</span>
+                <span className="text-slate-500">Varnesh Delivery Stack</span>
               </div>
 
               {/* Metrics Row */}
@@ -230,7 +230,7 @@ export const Hero: React.FC = () => {
                 ))}
               </div>
 
-              {/* Cluster Nodes Table */}
+              {/* Modules Table */}
               <div className="mt-4 space-y-2">
                 {current.nodes.map((node) => (
                   <div
@@ -245,7 +245,7 @@ export const Hero: React.FC = () => {
                       </div>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="font-mono text-[11px] text-slate-400">Load {node.load}</span>
+                      <span className="font-mono text-[11px] text-slate-400">{node.load}</span>
                       <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-300">
                         <CheckCircle2 className="h-3 w-3" />
                         {node.status}
@@ -259,7 +259,7 @@ export const Hero: React.FC = () => {
               <div className="mt-4 rounded-xl border border-slate-800/80 bg-[#04070f] p-3 font-mono text-[11px] leading-relaxed text-slate-300">
                 <div className="mb-1.5 flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-slate-500">
                   <Activity className="h-3 w-3 text-cyan-400" />
-                  Deployment & Audit Stream
+                  Live Activity &amp; Automation Feed
                 </div>
                 {current.logs.map((line) => (
                   <div key={line} className="truncate text-slate-300">
@@ -274,7 +274,7 @@ export const Hero: React.FC = () => {
         {/* Partner Strip */}
         <div className="mt-16 border-t border-slate-800/70 pt-8">
           <p className="text-center font-mono text-[11px] uppercase tracking-[0.22em] text-slate-500">
-            Trusted by Engineering Leaders at High-Velocity Enterprises
+            Trusted by Growing Startups &amp; Modern Businesses
           </p>
           <div className="mt-6 grid grid-cols-2 items-center gap-6 text-center sm:grid-cols-3 lg:grid-cols-6">
             {partners.map((p) => (

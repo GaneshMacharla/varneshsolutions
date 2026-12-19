@@ -3,39 +3,39 @@ import { ArrowUpRight } from 'lucide-react';
 
 const cases = [
   {
-    client: 'NexaFin Global',
-    industry: 'Fintech • Core Payments',
-    title: 'Sub-20ms Multi-Region Ledger Migration',
+    client: 'NexaRetail Studio',
+    industry: 'Website & E-Commerce',
+    title: 'High-Converting Brand Website & Storefront',
     summary:
-      'Re-architected a monolithic payment processor into event-driven Go microservices on multi-region EKS with zero-downtime data replication.',
+      'Designed and launched a custom React storefront with sub-second page loads, technical SEO, and integrated Razorpay/Stripe checkout.',
     metrics: [
-      { label: 'P99 Latency', value: '16.8 ms' },
-      { label: 'Infra Cost Cut', value: '-42%' },
-      { label: 'Availability', value: '99.998%' },
+      { label: 'Load Speed', value: '0.42 s' },
+      { label: 'Sales Lift', value: '+3.1x' },
+      { label: 'Lighthouse', value: '99 / 100' },
     ],
   },
   {
-    client: 'AetherHealth Systems',
-    industry: 'Healthcare • Clinical AI',
-    title: 'HIPAA-Compliant Clinical Triage Copilot',
+    client: 'AetherCare Clinics',
+    industry: 'Business Automation',
+    title: 'WhatsApp Lead Bot & Appointment Automation',
     summary:
-      'Engineered an air-gapped RAG and structured-extraction pipeline across 2.4M medical records with deterministic PHI redaction.',
+      'Automated patient inquiries, appointment booking, CRM updates, and reminder messages—eliminating manual front-desk follow-ups.',
     metrics: [
-      { label: 'Intake Speed', value: '68% Faster' },
-      { label: 'Citation Accuracy', value: '99.2%' },
-      { label: 'Clinician NPS', value: '+74' },
+      { label: 'Time Saved', value: '240 hrs/mo' },
+      { label: 'Reply Speed', value: '< 3 sec' },
+      { label: 'No-Shows Cut', value: '-58%' },
     ],
   },
   {
-    client: 'Kinetix Supply Chain',
-    industry: 'Logistics • IoT Telemetry',
-    title: 'Real-Time Fleet & Predictive Routing Lakehouse',
+    client: 'Kinetix Services',
+    industry: 'Mobile & Web App',
+    title: 'On-Demand Customer Booking App & Admin Portal',
     summary:
-      'Built a Kafka + Apache Iceberg streaming platform ingesting 18,000 connected vehicles with live ETA anomaly detection.',
+      'Built an iOS & Android customer booking app paired with a real-time dispatch and invoicing web dashboard.',
     metrics: [
-      { label: 'Events / Day', value: '1.8 Billion' },
-      { label: 'Fuel Savings', value: '14.5%' },
-      { label: 'Query Speedup', value: '11x' },
+      { label: 'App Rating', value: '4.9 ★' },
+      { label: 'Active Users', value: '45,000+' },
+      { label: 'Crash-Free', value: '99.96%' },
     ],
   },
 ];
@@ -50,14 +50,14 @@ export const CaseStudies: React.FC = () => {
               Verified Outcomes
             </span>
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-              Production Impact Across Regulated Industries.
+              Real Results Across Websites, Automations &amp; Apps.
             </h2>
           </div>
           <a
             href="#contact"
             className="inline-flex items-center gap-1 text-sm font-semibold text-cyan-300 hover:text-cyan-200"
           >
-            Request Full Architecture Deck
+            Request Project Demo
             <ArrowUpRight className="h-4 w-4" />
           </a>
         </div>

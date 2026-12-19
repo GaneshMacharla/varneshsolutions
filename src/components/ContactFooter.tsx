@@ -6,7 +6,7 @@ export const ContactFooter: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [track, setTrack] = useState('Cloud & Kubernetes');
+  const [track, setTrack] = useState('Custom Website');
   const [brief, setBrief] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -115,18 +115,18 @@ export const ContactFooter: React.FC = () => {
 
                     <div>
                       <label className="mb-1.5 block text-xs font-medium text-slate-300">
-                        Primary Solution Track
+                        What Do You Need?
                       </label>
                       <select
                         value={track}
                         onChange={(e) => setTrack(e.target.value)}
                         className="w-full rounded-xl border border-slate-800 bg-slate-950/80 px-4 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none"
                       >
-                        <option>Cloud &amp; Kubernetes</option>
-                        <option>Enterprise AI &amp; RAG Agents</option>
-                        <option>Full-Stack Product Engineering</option>
-                        <option>Zero-Trust Cybersecurity &amp; SOC2</option>
-                        <option>Data Lakehouse &amp; FinOps</option>
+                        <option>Custom Website</option>
+                        <option>Business Workflow Automations</option>
+                        <option>Mobile &amp; Web App</option>
+                        <option>AI Chatbot &amp; CRM Integration</option>
+                        <option>Complete Digital Suite (Website + Automation + App)</option>
                       </select>
                     </div>
 
