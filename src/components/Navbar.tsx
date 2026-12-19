@@ -13,10 +13,10 @@ export const Navbar: React.FC = () => {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-zinc-800/90 bg-black/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <a href="#" className="focus:outline-none">
-          <Logo size={38} theme="light" />
+          <Logo size={38} theme="dark" />
         </a>
 
         <nav className="hidden items-center gap-7 md:flex">
@@ -24,7 +24,7 @@ export const Navbar: React.FC = () => {
             <a
               key={item.href}
               href={item.href}
-              className="text-sm font-medium text-slate-600 transition-colors hover:text-blue-600"
+              className="text-sm font-medium text-zinc-300 transition-colors hover:text-white"
             >
               {item.label}
             </a>
@@ -34,7 +34,7 @@ export const Navbar: React.FC = () => {
         <div className="hidden items-center gap-3 md:flex">
           <a
             href="tel:9347973942"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-black shadow-sm transition hover:bg-zinc-200"
           >
             <Phone className="h-4 w-4" />
             Call 9347973942
@@ -44,7 +44,7 @@ export const Navbar: React.FC = () => {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 text-slate-700 hover:bg-slate-100 md:hidden"
+          className="inline-flex items-center justify-center rounded-lg border border-zinc-800 p-2 text-zinc-200 hover:bg-zinc-900 md:hidden"
           aria-label="Toggle navigation menu"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -52,14 +52,14 @@ export const Navbar: React.FC = () => {
       </div>
 
       {open && (
-        <div className="border-t border-slate-200 bg-white px-4 py-4 md:hidden">
+        <div className="border-t border-zinc-800 bg-black px-4 py-4 md:hidden">
           <div className="flex flex-col gap-2">
             {navLinks.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+                className="rounded-lg px-3 py-2 text-sm font-medium text-zinc-200 hover:bg-zinc-900"
               >
                 {item.label}
               </a>
@@ -67,7 +67,7 @@ export const Navbar: React.FC = () => {
             <a
               href="tel:9347973942"
               onClick={() => setOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white"
+              className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-black"
             >
               <Phone className="h-4 w-4" />
               Call 9347973942

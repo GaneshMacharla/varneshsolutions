@@ -10,7 +10,7 @@ import { WhatsAppButton } from './components/WhatsAppButton';
 
 export function App() {
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="min-h-screen bg-black text-zinc-100">
       <Navbar />
       <main>
         <Hero />

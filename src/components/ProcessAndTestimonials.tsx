@@ -51,13 +51,13 @@ const testimonials = [
 
 export const ProcessAndTestimonials: React.FC = () => {
   return (
-    <section id="process" className="border-b border-slate-200 bg-slate-50 py-16 sm:py-24">
+    <section id="process" className="border-b border-zinc-800/80 bg-black py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <span className="text-xs font-bold uppercase tracking-wider text-blue-600">
+          <span className="text-xs font-bold uppercase tracking-wider text-cyan-400">
             Simple 4-Step Process
           </span>
-          <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+          <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
             How We Work Together — Zero Stress.
           </h2>
         </div>
@@ -66,13 +66,13 @@ export const ProcessAndTestimonials: React.FC = () => {
           {steps.map((s) => (
             <div
               key={s.num}
-              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+              className="rounded-2xl border border-zinc-800 bg-zinc-950 p-6"
             >
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-600 text-sm font-bold text-white">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-sm font-bold text-black">
                 {s.num}
               </div>
-              <h3 className="mt-4 text-lg font-bold text-slate-900">{s.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{s.detail}</p>
+              <h3 className="mt-4 text-lg font-bold text-white">{s.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-400">{s.detail}</p>
             </div>
           ))}
         </div>
@@ -82,17 +82,17 @@ export const ProcessAndTestimonials: React.FC = () => {
           {testimonials.map((t) => (
             <div
               key={t.author}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+              className="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-950 p-6"
             >
               <div>
-                <Quote className="h-6 w-6 text-blue-500/40" />
-                <p className="mt-3 text-sm leading-relaxed text-slate-700">
+                <Quote className="h-6 w-6 text-zinc-700" />
+                <p className="mt-3 text-sm leading-relaxed text-zinc-300">
                   &ldquo;{t.quote}&rdquo;
                 </p>
               </div>
-              <div className="mt-5 border-t border-slate-100 pt-4">
-                <div className="text-sm font-bold text-slate-900">{t.author}</div>
-                <div className="text-xs text-slate-500">{t.role}</div>
+              <div className="mt-5 border-t border-zinc-800 pt-4">
+                <div className="text-sm font-bold text-white">{t.author}</div>
+                <div className="text-xs text-zinc-500">{t.role}</div>
               </div>
             </div>
           ))}

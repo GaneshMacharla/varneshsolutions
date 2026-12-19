@@ -45,16 +45,16 @@ const pillars = [
 
 export const Solutions: React.FC = () => {
   return (
-    <section id="solutions" className="border-b border-slate-200 bg-white py-16 sm:py-24">
+    <section id="solutions" className="border-b border-zinc-800/80 bg-[#050505] py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <span className="text-xs font-bold uppercase tracking-wider text-blue-600">
+          <span className="text-xs font-bold uppercase tracking-wider text-cyan-400">
             How We Help
           </span>
-          <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+          <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
             3 Simple Things We Build for Your Business.
           </h2>
-          <p className="mt-3 text-base text-slate-600">
+          <p className="mt-3 text-base text-zinc-400">
             Pick just one, or combine all three. We explain everything in simple words and take care
             of all the setup for you.
           </p>
@@ -66,27 +66,27 @@ export const Solutions: React.FC = () => {
             return (
               <div
                 key={item.title}
-                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/60 p-7 transition hover:border-blue-200 hover:bg-white hover:shadow-md"
+                className="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-950 p-7 transition hover:border-zinc-700"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600 text-white shadow-sm">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900 text-cyan-400">
                       <Icon className="h-6 w-6" />
                     </div>
-                    <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700">
+                    <span className="rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-400">
                       {item.badge}
                     </span>
                   </div>
 
-                  <h3 className="mt-5 text-xl font-bold text-slate-900">{item.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+                  <h3 className="mt-5 text-xl font-bold text-white">{item.title}</h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
                     {item.description}
                   </p>
 
-                  <ul className="mt-5 space-y-2.5 border-t border-slate-200 pt-5">
+                  <ul className="mt-5 space-y-2.5 border-t border-zinc-800 pt-5">
                     {item.points.map((pt) => (
-                      <li key={pt} className="flex items-start gap-2.5 text-sm text-slate-700">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
+                      <li key={pt} className="flex items-start gap-2.5 text-sm text-zinc-300">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" />
                         <span>{pt}</span>
                       </li>
                     ))}
