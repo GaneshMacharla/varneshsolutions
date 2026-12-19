@@ -18,8 +18,18 @@ type MockupView = 'website' | 'automation' | 'app';
 
 export const MockupShowcase: React.FC = () => {
   const [view, setView] = useState<MockupView>('website');
+  const [isFading, setIsFading] = useState(false);
   const [siteMode, setSiteMode] = useState<'business' | 'store'>('business');
   const [bookingConfirmed, setBookingConfirmed] = useState(false);
+
+  const handleViewChange = (nextView: MockupView) => {
+    if (nextView === view) return;
+    setIsFading(true);
+    setTimeout(() => {
+      setView(nextView);
+      setIsFading(false);
+    }, 180);
+  };
 
   return (
     <section id="mockups" className="relative border-b border-slate-800/70 bg-[#070b16] py-20 sm:py-24">
@@ -42,7 +52,7 @@ export const MockupShowcase: React.FC = () => {
           <div className="inline-flex flex-wrap gap-2 rounded-xl border border-slate-800 bg-slate-950/80 p-1.5">
             <button
               type="button"
-              onClick={() => setView('website')}
+              onClick={() => handleViewChange('website')}
               className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
                 view === 'website'
                   ? 'bg-gradient-to-r from-cyan-400 to-blue-600 text-slate-950'
@@ -54,7 +64,7 @@ export const MockupShowcase: React.FC = () => {
             </button>
             <button
               type="button"
-              onClick={() => setView('automation')}
+              onClick={() => handleViewChange('automation')}
               className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
                 view === 'automation'
                   ? 'bg-gradient-to-r from-cyan-400 to-blue-600 text-slate-950'
@@ -66,7 +76,7 @@ export const MockupShowcase: React.FC = () => {
             </button>
             <button
               type="button"
-              onClick={() => setView('app')}
+              onClick={() => handleViewChange('app')}
               className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
                 view === 'app'
                   ? 'bg-gradient-to-r from-cyan-400 to-blue-600 text-slate-950'
@@ -78,6 +88,12 @@ export const MockupShowcase: React.FC = () => {
             </button>
           </div>
         </div>
+
+        <div
+          className={`transition-all duration-200 ease-out ${
+            isFading ? 'opacity-0 translate-y-2' : 'opacity-100 translate-y-0'
+          }`}
+        >
 
         {/* EXAMPLE 1: Website */}
         {view === 'website' && (
@@ -371,6 +387,7 @@ export const MockupShowcase: React.FC = () => {
             </div>
           </div>
         )}
+        </div>
       </div>
     </section>
   );

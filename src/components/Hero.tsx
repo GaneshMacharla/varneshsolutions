@@ -107,7 +107,17 @@ const partners = [
 
 export const Hero: React.FC = () => {
   const [activeTab, setActiveTab] = useState<HeroTab>('websites');
+  const [isFading, setIsFading] = useState(false);
   const current = tabContent[activeTab];
+
+  const handleTabChange = (nextTab: HeroTab) => {
+    if (nextTab === activeTab) return;
+    setIsFading(true);
+    setTimeout(() => {
+      setActiveTab(nextTab);
+      setIsFading(false);
+    }, 180);
+  };
 
   return (
     <section className="relative overflow-hidden border-b border-slate-800/70 bg-grid-pattern">
@@ -194,7 +204,7 @@ export const Hero: React.FC = () => {
               <div className="mt-4 grid grid-cols-3 gap-2 rounded-xl bg-slate-950/70 p-1">
                 <button
                   type="button"
-                  onClick={() => setActiveTab('websites')}
+                  onClick={() => handleTabChange('websites')}
                   className={`flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition ${
                     activeTab === 'websites'
                       ? 'bg-slate-800 text-cyan-300 shadow-sm'
@@ -206,7 +216,7 @@ export const Hero: React.FC = () => {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setActiveTab('automations')}
+                  onClick={() => handleTabChange('automations')}
                   className={`flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition ${
                     activeTab === 'automations'
                       ? 'bg-slate-800 text-cyan-300 shadow-sm'
@@ -218,7 +228,7 @@ export const Hero: React.FC = () => {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setActiveTab('apps')}
+                  onClick={() => handleTabChange('apps')}
                   className={`flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition ${
                     activeTab === 'apps'
                       ? 'bg-slate-800 text-cyan-300 shadow-sm'
@@ -230,6 +240,11 @@ export const Hero: React.FC = () => {
                 </button>
               </div>
 
+              <div
+                className={`transition-all duration-200 ease-out ${
+                  isFading ? 'opacity-0 translate-y-1' : 'opacity-100 translate-y-0'
+                }`}
+              >
               {/* Active Headline */}
               <div className="mt-4 text-sm font-bold text-cyan-300">{current.headline}</div>
 
@@ -274,6 +289,7 @@ export const Hero: React.FC = () => {
               <div className="mt-4 rounded-xl border border-slate-800/80 bg-[#04070f] px-3.5 py-2.5 text-xs text-slate-300">
                 <span className="font-semibold text-cyan-300">Why you&apos;ll love it:</span>{' '}
                 {current.summary}
+              </div>
               </div>
             </div>
           </div>

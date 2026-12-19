@@ -4,6 +4,7 @@ import { Logo } from './Logo';
 
 export const ContactFooter: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
+  const [isFading, setIsFading] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [track, setTrack] = useState('A Website for My Business');
@@ -12,7 +13,22 @@ export const ContactFooter: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim()) return;
-    setSubmitted(true);
+    setIsFading(true);
+    setTimeout(() => {
+      setSubmitted(true);
+      setIsFading(false);
+    }, 200);
+  };
+
+  const handleReset = () => {
+    setIsFading(true);
+    setTimeout(() => {
+      setSubmitted(false);
+      setName('');
+      setEmail('');
+      setBrief('');
+      setIsFading(false);
+    }, 200);
   };
 
   return (
@@ -57,7 +73,11 @@ export const ContactFooter: React.FC = () => {
 
             {/* Right Simple Contact Form */}
             <div className="lg:col-span-7">
-              <div className="rounded-2xl border border-slate-800 bg-[#0b1120] p-6 sm:p-8">
+              <div
+                className={`rounded-2xl border border-slate-800 bg-[#0b1120] p-6 transition-all duration-200 ease-out sm:p-8 ${
+                  isFading ? 'opacity-0 scale-[0.99]' : 'opacity-100 scale-100'
+                }`}
+              >
                 {submitted ? (
                   <div className="py-10 text-center">
                     <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-400" />
@@ -71,12 +91,7 @@ export const ContactFooter: React.FC = () => {
                     </p>
                     <button
                       type="button"
-                      onClick={() => {
-                        setSubmitted(false);
-                        setName('');
-                        setEmail('');
-                        setBrief('');
-                      }}
+                      onClick={handleReset}
                       className="mt-6 rounded-xl border border-slate-700 px-4 py-2 text-xs font-semibold text-slate-300 hover:text-white"
                     >
                       Send Another Message

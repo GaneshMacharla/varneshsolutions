@@ -1,5 +1,6 @@
 import { CaseStudies } from './components/CaseStudies';
 import { ContactFooter } from './components/ContactFooter';
+import { FadeSection } from './components/FadeSection';
 import { Hero } from './components/Hero';
 import { MockupShowcase } from './components/MockupShowcase';
 import { Navbar } from './components/Navbar';
@@ -12,12 +13,22 @@ export function App() {
       <Navbar />
       <main>
         <Hero />
-        <Solutions />
-        <MockupShowcase />
-        <CaseStudies />
-        <ProcessAndTestimonials />
+        <FadeSection>
+          <Solutions />
+        </FadeSection>
+        <FadeSection>
+          <MockupShowcase />
+        </FadeSection>
+        <FadeSection>
+          <CaseStudies />
+        </FadeSection>
+        <FadeSection>
+          <ProcessAndTestimonials />
+        </FadeSection>
       </main>
-      <ContactFooter />
+      <FadeSection>
+        <ContactFooter />
+      </FadeSection>
     </div>
   );
 }
