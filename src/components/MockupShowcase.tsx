@@ -196,7 +196,7 @@ export const MockupShowcase: React.FC = () => {
           {tab === 'app' && (
             <div className="flex flex-col items-center justify-center gap-10 rounded-2xl border border-zinc-800 bg-zinc-950 p-8 lg:flex-row lg:p-12">
               {/* Phone Mockup */}
-              <div className="w-full max-w-[310px] rounded-[2.4rem] border-[6px] border-zinc-800 bg-black p-4 shadow-2xl">
+              <div className="animate-float-slow w-full max-w-[310px] rounded-[2.4rem] border-[6px] border-zinc-800 bg-black p-4 shadow-2xl">
                 <div className="mx-auto mb-4 h-1.5 w-16 rounded-full bg-zinc-800" />
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-bold text-white">FreshBake Shop App</span>

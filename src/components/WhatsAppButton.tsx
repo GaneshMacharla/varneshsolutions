@@ -22,8 +22,9 @@ export const WhatsAppButton: React.FC = () => {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
-      className="fixed right-5 bottom-5 z-50 inline-flex items-center gap-2.5 rounded-full bg-[#25D366] px-4 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-600/35 transition hover:scale-105 hover:bg-[#20bd5a]"
+      className="fixed right-5 bottom-5 z-50 inline-flex items-center gap-2.5 rounded-full bg-[#25D366] px-4 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-600/35 transition-transform duration-300 hover:scale-105 hover:bg-[#20bd5a]"
     >
+      <span className="pointer-events-none absolute inset-0 -z-10 animate-ping rounded-full bg-[#25D366]/35 [animation-duration:2.6s]" />
       <WhatsAppIcon className="h-6 w-6 text-white" />
       <span className="hidden sm:inline">WhatsApp Us</span>
     </a>

@@ -54,7 +54,7 @@ export const CaseStudies: React.FC = () => {
           {stories.map((s) => (
             <article
               key={s.business}
-              className="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-950 p-6 transition hover:border-zinc-700"
+              className="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-950 p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-zinc-600 hover:shadow-[0_14px_40px_rgba(34,211,238,0.08)]"
             >
               <div>
                 <div className="flex items-center justify-between text-xs">

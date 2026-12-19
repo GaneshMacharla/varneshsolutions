@@ -66,9 +66,9 @@ export const ProcessAndTestimonials: React.FC = () => {
           {steps.map((s) => (
             <div
               key={s.num}
-              className="rounded-2xl border border-zinc-800 bg-zinc-950 p-6"
+              className="group rounded-2xl border border-zinc-800 bg-zinc-950 p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-zinc-600"
             >
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-sm font-bold text-black">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-sm font-bold text-black transition-transform duration-300 group-hover:scale-110">
                 {s.num}
               </div>
               <h3 className="mt-4 text-lg font-bold text-white">{s.title}</h3>
@@ -82,7 +82,7 @@ export const ProcessAndTestimonials: React.FC = () => {
           {testimonials.map((t) => (
             <div
               key={t.author}
-              className="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-950 p-6"
+              className="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-950 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-zinc-600"
             >
               <div>
                 <Quote className="h-6 w-6 text-zinc-700" />
