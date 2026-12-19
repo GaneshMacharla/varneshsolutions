@@ -6,6 +6,7 @@ import { MockupShowcase } from './components/MockupShowcase';
 import { Navbar } from './components/Navbar';
 import { ProcessAndTestimonials } from './components/ProcessAndTestimonials';
 import { Solutions } from './components/Solutions';
+import { WhatsAppButton } from './components/WhatsAppButton';
 
 export function App() {
   return (
@@ -29,6 +30,7 @@ export function App() {
       <FadeSection>
         <ContactFooter />
       </FadeSection>
+      <WhatsAppButton />
     </div>
   );
 }

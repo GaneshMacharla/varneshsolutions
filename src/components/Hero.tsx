@@ -54,10 +54,19 @@ export const Hero: React.FC = () => {
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <a
+                href="https://wa.me/919347973942?text=Hi%20Varnesh%20Solutions%2C%20I%20would%20like%20to%20know%20more%20about%20building%20a%20website%2C%20automation%2C%20or%20app."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-6 py-3.5 text-sm font-semibold text-white shadow-md shadow-emerald-600/20 transition hover:bg-[#20bd5a]"
+              >
+                <MessageSquareHeart className="h-4 w-4" />
+                Chat on WhatsApp
+              </a>
+              <a
                 href="#contact"
                 className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-md shadow-blue-600/20 transition hover:bg-blue-700"
               >
-                Get a Free Chat &amp; Quote
+                Get a Free Quote
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a
