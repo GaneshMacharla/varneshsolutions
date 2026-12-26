@@ -1,7 +1,11 @@
 import React from 'react';
 
-export const WHATSAPP_URL =
-  'https://wa.me/919347973942?text=Hi%20Varnesh%20Solutions%2C%20I%20would%20like%20to%20know%20more%20about%20building%20a%20website%2C%20automation%2C%20or%20app.';
+export const whatsAppLink = (text: string) =>
+  `https://wa.me/919347973942?text=${encodeURIComponent(text)}`;
+
+export const WHATSAPP_URL = whatsAppLink(
+  'Hi Varnesh Solutions, I would like to know more about building a website, automation, or app.'
+);
 
 export const WhatsAppIcon: React.FC<{ className?: string }> = ({ className = 'h-5 w-5' }) => (
   <svg
@@ -22,10 +26,9 @@ export const WhatsAppButton: React.FC = () => {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
-      className="fixed right-5 bottom-5 z-50 inline-flex items-center gap-2.5 rounded-full bg-[#25D366] px-4 py-3 text-sm font-bold text-white shadow-lg shadow-emerald-600/35 transition-transform duration-300 hover:scale-105 hover:bg-[#20bd5a]"
+      className="fixed right-5 bottom-5 z-50 inline-flex items-center gap-2.5 rounded-full bg-[#25D366] px-4 py-3 text-[15px] font-bold text-[#03210f] shadow-lg shadow-emerald-600/35 transition-transform duration-300 hover:scale-105 hover:bg-[#3be37a]"
     >
-      <span className="pointer-events-none absolute inset-0 -z-10 animate-ping rounded-full bg-[#25D366]/35 [animation-duration:2.6s]" />
-      <WhatsAppIcon className="h-6 w-6 text-white" />
+      <WhatsAppIcon className="h-6 w-6" />
       <span className="hidden sm:inline">WhatsApp Us</span>
     </a>
   );

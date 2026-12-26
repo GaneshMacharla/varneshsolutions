@@ -1,9 +1,12 @@
 import React from 'react';
-import { Check, Globe, MessageCircle, Smartphone } from 'lucide-react';
+import { Check } from 'lucide-react';
+import { FadeSection } from './FadeSection';
+import { AppVisual, RepliesVisual, WebsiteVisual } from './SolutionVisuals';
 
 const pillars = [
   {
-    icon: Globe,
+    field: 'bg-blue-700',
+    Visual: WebsiteVisual,
     badge: 'Get Found Online',
     title: 'Business Websites & Online Shops',
     description:
@@ -16,7 +19,8 @@ const pillars = [
     ],
   },
   {
-    icon: MessageCircle,
+    field: 'bg-[#075e45]',
+    Visual: RepliesVisual,
     badge: 'Save 2+ Hours Daily',
     title: 'Automatic Replies, Bills & Reminders',
     description:
@@ -29,7 +33,8 @@ const pillars = [
     ],
   },
   {
-    icon: Smartphone,
+    field: 'bg-indigo-700',
+    Visual: AppVisual,
     badge: 'Your Own App',
     title: 'Simple Phone Apps (iPhone & Android)',
     description:
@@ -45,56 +50,45 @@ const pillars = [
 
 export const Solutions: React.FC = () => {
   return (
-    <section id="solutions" className="border-b border-zinc-800/80 bg-[#050505] py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <span className="text-xs font-bold uppercase tracking-wider text-cyan-400">
-            How We Help
-          </span>
-          <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-            3 Simple Things We Build for Your Business.
-          </h2>
-          <p className="mt-3 text-base text-zinc-400">
+    <section id="solutions" className="bg-black py-20 sm:py-32">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <FadeSection className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:items-end">
+          <h2 className="section-title">3 simple things we build for your business.</h2>
+          <p className="text-lg text-zinc-400">
             Pick just one, or combine all three. We explain everything in simple words and take care
             of all the setup for you.
           </p>
-        </div>
+        </FadeSection>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-3">
-          {pillars.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={item.title}
-                className="group flex flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-950 p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-zinc-600 hover:shadow-[0_14px_40px_rgba(34,211,238,0.08)]"
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900 text-cyan-400 transition-transform duration-300 group-hover:scale-110">
-                      <Icon className="h-6 w-6" />
-                    </div>
-                    <span className="rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-400">
-                      {item.badge}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-5 text-xl font-bold text-white">{item.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
-                    {item.description}
-                  </p>
-
-                  <ul className="mt-5 space-y-2.5 border-t border-zinc-800 pt-5">
-                    {item.points.map((pt) => (
-                      <li key={pt} className="flex items-start gap-2.5 text-sm text-zinc-300">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" />
-                        <span>{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+        <div className="mt-14 space-y-6">
+          {pillars.map(({ field, Visual, badge, title, description, points }, i) => (
+            <article
+              key={title}
+              style={{ '--i': i } as React.CSSProperties}
+              className={`stack-panel grid overflow-hidden rounded-[2rem] shadow-[0_-24px_60px_-20px_rgba(0,0,0,0.7)] sm:rounded-[2.75rem] lg:h-[620px] lg:grid-cols-2 ${field}`}
+            >
+              <div className="flex flex-col justify-center p-7 sm:p-12 lg:pr-6">
+                <h3 className="text-3xl leading-[1.05] font-semibold tracking-tight text-white sm:text-[2.75rem]">
+                  {title}
+                </h3>
+                <p className="mt-5 text-[17px] leading-relaxed text-white/85">{description}</p>
+                <ul className="mt-7 space-y-3">
+                  {points.map((pt) => (
+                    <li key={pt} className="flex items-start gap-3 text-white">
+                      <Check className="mt-1 h-4 w-4 shrink-0" strokeWidth={3} />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+                <span className="mt-8 self-start rounded-full bg-white px-4 py-2 text-[15px] font-semibold text-black">
+                  {badge}
+                </span>
               </div>
-            );
-          })}
+              <div aria-hidden="true" className="relative h-[380px] overflow-hidden sm:h-[460px] lg:h-full">
+                <Visual />
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

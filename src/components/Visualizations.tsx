@@ -36,41 +36,38 @@ export const Visualizations: React.FC = () => {
   const [activeSlice, setActiveSlice] = useState<number>(0);
 
   return (
-    <section id="visualizations" className="border-b border-zinc-800/80 bg-[#050505] py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <span className="text-xs font-bold uppercase tracking-wider text-cyan-400">
-            Visual Results
-          </span>
-          <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-            See the Difference in Simple Numbers.
+    <section id="visualizations" className="bg-black py-20 sm:py-32">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="max-w-3xl">
+          <h2 className="section-title">
+            See the difference in simple numbers.
           </h2>
-          <p className="mt-3 text-base text-zinc-400">
+          <p className="mt-5 text-lg text-zinc-400">
             Clear charts showing how much time you save and how your customer inquiries grow after
             launching your website, automations, and app.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+        <div className="mt-12 grid gap-6 lg:grid-cols-12">
           {/* VISUAL 1: Customer Growth Bar Chart */}
-          <div className="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-950 p-6 transition-all duration-300 hover:border-zinc-700">
+          <div className="flex flex-col justify-between rounded-[2rem] bg-zinc-900 p-6 sm:p-8 lg:col-span-7 lg:row-span-2">
             <div>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-sm font-bold text-white">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-lg font-semibold text-white">
                   <TrendingUp className="h-4 w-4 text-cyan-400" />
                   Monthly Customer Calls &amp; Orders
                 </div>
-                <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-400">
+                <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-sm font-semibold text-emerald-400">
                   +5x in 6 mos
                 </span>
               </div>
-              <p className="mt-1.5 text-xs text-zinc-400">
+              <p className="mt-1.5 text-sm text-zinc-400">
                 Hover or tap any bar to see monthly inquiries.
               </p>
             </div>
 
             <div className="mt-8">
-              <div className="flex h-44 items-end gap-2.5">
+              <div className="flex h-64 items-end gap-2 sm:gap-4 lg:h-[440px]">
                 {monthlyGrowth.map((item, idx) => {
                   const isActive = hoveredMonth === idx;
                   return (
@@ -79,26 +76,26 @@ export const Visualizations: React.FC = () => {
                       type="button"
                       onMouseEnter={() => setHoveredMonth(idx)}
                       onClick={() => setHoveredMonth(idx)}
-                      className="group relative flex h-full flex-1 flex-col items-center justify-end focus:outline-none"
+                      className="group relative flex h-full flex-1 flex-col items-center justify-end"
                     >
                       {isActive && (
-                        <span className="mb-1.5 whitespace-nowrap rounded-md bg-white px-2 py-0.5 text-[10px] font-bold text-black shadow">
+                        <span className="mb-1.5 whitespace-nowrap rounded-md bg-white px-2 py-0.5 text-sm font-bold text-black shadow">
                           {item.calls}
                         </span>
                       )}
                       <div
                         style={{ height: `${item.calls}%` }}
-                        className={`w-full rounded-t-lg transition-all duration-300 ${
+                        className={`w-full rounded-t-2xl transition-all duration-300 ${
                           isActive
                             ? 'bg-gradient-to-t from-blue-500 to-cyan-300 shadow-[0_0_20px_rgba(34,211,238,0.35)]'
-                            : 'bg-zinc-800 hover:bg-zinc-700'
+                            : 'bg-zinc-700 hover:bg-zinc-600'
                         }`}
                       />
                     </button>
                   );
                 })}
               </div>
-              <div className="mt-2.5 grid grid-cols-6 text-center text-[10px] font-medium text-zinc-500">
+              <div className="mt-2.5 grid grid-cols-6 text-center text-sm font-medium text-zinc-400">
                 {monthlyGrowth.map((item, idx) => (
                   <span
                     key={item.month}
@@ -110,7 +107,7 @@ export const Visualizations: React.FC = () => {
               </div>
             </div>
 
-            <div className="mt-5 rounded-xl border border-zinc-800 bg-black px-3.5 py-2.5 text-xs text-zinc-300">
+            <div className="mt-5 rounded-xl border border-zinc-800 bg-black px-3.5 py-2.5 text-sm text-zinc-300">
               {hoveredMonth !== null ? (
                 <>
                   <span className="font-bold text-white">
@@ -125,60 +122,60 @@ export const Visualizations: React.FC = () => {
           </div>
 
           {/* VISUAL 2: Before vs After Time Saved */}
-          <div className="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-950 p-6 transition-all duration-300 hover:border-zinc-700">
+          <div className="flex flex-col justify-between rounded-[2rem] bg-zinc-900 p-6 sm:p-8 lg:col-span-5">
             <div>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-sm font-bold text-white">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-lg font-semibold text-white">
                   <Clock className="h-4 w-4 text-cyan-400" />
                   Weekly Manual Work Saved
                 </div>
-                <span className="rounded-full bg-cyan-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-cyan-300">
+                <span className="rounded-full bg-cyan-500/10 px-2.5 py-0.5 text-sm font-semibold text-cyan-300">
                   90% Less Work
                 </span>
               </div>
-              <p className="mt-1.5 text-xs text-zinc-400">
+              <p className="mt-1.5 text-sm text-zinc-400">
                 Time spent replying to FAQs, writing bills &amp; updating lists.
               </p>
             </div>
 
             <div className="my-8 space-y-6">
               <div>
-                <div className="flex items-center justify-between text-xs">
+                <div className="flex items-center justify-between text-sm">
                   <span className="font-medium text-zinc-400">Before (Doing It By Hand)</span>
                   <span className="font-bold text-rose-400">14 hrs / week</span>
                 </div>
-                <div className="mt-2 h-4 w-full overflow-hidden rounded-full bg-zinc-900">
+                <div className="mt-2 h-4 w-full overflow-hidden rounded-full bg-black">
                   <div className="h-full w-[92%] rounded-full bg-gradient-to-r from-rose-500 to-amber-500 transition-all duration-700" />
                 </div>
               </div>
 
               <div>
-                <div className="flex items-center justify-between text-xs">
+                <div className="flex items-center justify-between text-sm">
                   <span className="font-medium text-white">After (With Auto-Replies)</span>
                   <span className="font-bold text-emerald-400">1 hr / week</span>
                 </div>
-                <div className="mt-2 h-4 w-full overflow-hidden rounded-full bg-zinc-900">
+                <div className="mt-2 h-4 w-full overflow-hidden rounded-full bg-black">
                   <div className="h-full w-[10%] rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400 shadow-[0_0_16px_rgba(52,211,153,0.4)] transition-all duration-700" />
                 </div>
               </div>
             </div>
 
-            <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-emerald-300">
+            <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-3.5 py-2.5 text-sm text-emerald-300">
               ✓ You get back <strong className="text-white">13+ hours every week</strong> for your
               family &amp; customers.
             </div>
           </div>
 
           {/* VISUAL 3: Where Customers Come From (Donut Chart) */}
-          <div className="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-950 p-6 transition-all duration-300 hover:border-zinc-700">
+          <div className="flex flex-col justify-between rounded-[2rem] bg-zinc-900 p-6 sm:p-8 lg:col-span-5">
             <div>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-sm font-bold text-white">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-lg font-semibold text-white">
                   <PieChart className="h-4 w-4 text-cyan-400" />
                   Where Your Orders Come From
                 </div>
               </div>
-              <p className="mt-1.5 text-xs text-zinc-400">
+              <p className="mt-1.5 text-sm text-zinc-400">
                 How your website, WhatsApp, and app work together.
               </p>
             </div>
@@ -192,7 +189,7 @@ export const Visualizations: React.FC = () => {
                     cy="18"
                     r="14"
                     fill="none"
-                    stroke="#18181b"
+                    stroke="#000"
                     strokeWidth="4.2"
                   />
                   {/* 48% Cyan */}
@@ -236,7 +233,7 @@ export const Visualizations: React.FC = () => {
                   <div className="font-display text-xl font-extrabold text-white">
                     {channelBreakdown[activeSlice].percent}%
                   </div>
-                  <div className="text-[10px] text-zinc-400">Share</div>
+                  <div className="text-sm text-zinc-400">Share</div>
                 </div>
               </div>
             </div>
@@ -248,10 +245,10 @@ export const Visualizations: React.FC = () => {
                   type="button"
                   onMouseEnter={() => setActiveSlice(idx)}
                   onClick={() => setActiveSlice(idx)}
-                  className={`flex w-full items-center justify-between rounded-xl border px-3 py-2 text-left text-xs transition ${
+                  className={`flex w-full items-center justify-between rounded-xl border px-3 py-2 text-left text-sm transition ${
                     activeSlice === idx
                       ? 'border-zinc-700 bg-black'
-                      : 'border-transparent bg-transparent hover:bg-zinc-900/60'
+                      : 'border-transparent bg-transparent hover:bg-black/40'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">

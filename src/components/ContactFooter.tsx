@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Mail, Phone, Send } from 'lucide-react';
+import { Mail, Phone } from 'lucide-react';
 import { Logo } from './Logo';
-import { WHATSAPP_URL, WhatsAppIcon } from './WhatsAppButton';
+import { WHATSAPP_URL, WhatsAppIcon, whatsAppLink } from './WhatsAppButton';
 
 export const ContactFooter: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
@@ -11,9 +11,22 @@ export const ContactFooter: React.FC = () => {
   const [need, setNeed] = useState('A Website for My Business');
   const [message, setMessage] = useState('');
 
+  const requestLink = whatsAppLink(
+    [
+      'Hi Varnesh Solutions, I would like a free quote.',
+      '',
+      `Name: ${name.trim()}`,
+      `Contact: ${contact.trim()}`,
+      `I need: ${need}`,
+      ...(message.trim() ? [`About my business: ${message.trim()}`] : []),
+    ].join('\n')
+  );
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !contact.trim()) return;
+    // Opened straight from the tap, otherwise browsers block the new tab
+    window.open(requestLink, '_blank', 'noopener,noreferrer');
     setIsFading(true);
     setTimeout(() => {
       setSubmitted(true);
@@ -34,18 +47,15 @@ export const ContactFooter: React.FC = () => {
 
   return (
     <>
-      <section id="contact" className="bg-[#050505] py-16 sm:py-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <section id="contact" className="bg-blue-700 py-20 sm:py-32">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
             {/* Left Direct Contact */}
             <div className="lg:col-span-5">
-              <span className="text-xs font-bold uppercase tracking-wider text-cyan-400">
-                Talk to a Real Person
-              </span>
-              <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-                Let&apos;s Discuss Your Business Idea.
+              <h2 className="section-title lg:!text-[3.4rem]">
+                Let&apos;s discuss your business idea.
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+              <p className="mt-6 text-lg leading-relaxed text-blue-100">
                 Have questions? Message us on WhatsApp, call us directly, or send a quick message
                 here. We&apos;ll explain everything simply and give you an honest price—no pressure
                 at all.
@@ -56,24 +66,24 @@ export const ContactFooter: React.FC = () => {
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm font-semibold text-emerald-300 transition hover:bg-emerald-500/20"
+                  className="flex items-center gap-3 rounded-full bg-[#25d366] px-6 py-4 font-semibold text-[#03210f] transition hover:bg-[#3be37a]"
                 >
-                  <WhatsAppIcon className="h-5 w-5 text-[#25D366]" />
+                  <WhatsAppIcon className="h-5 w-5 shrink-0" />
                   <span>Chat on WhatsApp: 9347973942</span>
                 </a>
                 <a
                   href="tel:9347973942"
-                  className="flex items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-3 text-sm font-semibold text-zinc-200 transition hover:border-zinc-600 hover:text-white"
+                  className="flex items-center gap-3 rounded-full bg-white/10 px-6 py-4 font-semibold text-white transition hover:bg-white/20"
                 >
-                  <Phone className="h-5 w-5 text-cyan-400" />
+                  <Phone className="h-5 w-5 shrink-0" />
                   <span>Call Us: 9347973942</span>
                 </a>
                 <a
                   href="mailto:ganeshmacharla2020@gmail.com"
-                  className="flex items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-950 px-4 py-3 text-sm font-semibold text-zinc-200 transition hover:border-zinc-600 hover:text-white"
+                  className="flex items-center gap-3 rounded-full bg-white/10 px-6 py-4 font-semibold text-white transition hover:bg-white/20"
                 >
-                  <Mail className="h-5 w-5 text-cyan-400" />
-                  <span>Email: ganeshmacharla2020@gmail.com</span>
+                  <Mail className="h-5 w-5 shrink-0" />
+                  <span className="min-w-0 [overflow-wrap:anywhere]">Email: ganeshmacharla2020@gmail.com</span>
                 </a>
               </div>
             </div>
@@ -81,68 +91,81 @@ export const ContactFooter: React.FC = () => {
             {/* Right Simple Form */}
             <div className="lg:col-span-7">
               <div
-                className={`rounded-2xl border border-zinc-800 bg-zinc-950 p-6 transition-all duration-200 ease-out sm:p-8 ${
+                className={`rounded-[2rem] bg-black p-6 transition-all duration-200 ease-out sm:p-10 ${
                   isFading ? 'scale-[0.99] opacity-0' : 'scale-100 opacity-100'
                 }`}
               >
                 {submitted ? (
                   <div className="py-8 text-center">
-                    <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-400" />
+                    <WhatsAppIcon className="mx-auto h-12 w-12 text-[#25d366]" />
                     <h3 className="mt-4 text-xl font-bold text-white">
-                      Thank You, {name}!
+                      One last step, {name}: press send in WhatsApp.
                     </h3>
                     <p className="mx-auto mt-2 max-w-md text-sm text-zinc-400">
-                      We received your request for <strong className="text-white">{need}</strong> and will reach out to{' '}
-                      <strong className="text-white">{contact}</strong> shortly. You can also call
-                      us anytime at <strong className="text-white">9347973942</strong>.
+                      Your message is typed out and ready. We get it once you press send. If WhatsApp did
+                      not open, use the button below or call us at{' '}
+                      <a href="tel:9347973942" className="font-semibold text-white underline">
+                        9347973942
+                      </a>
+                      .
                     </p>
+                    <a
+                      href={requestLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-wa mt-6"
+                    >
+                      <WhatsAppIcon className="h-5 w-5" />
+                      Open WhatsApp
+                    </a>
+                    <br />
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="mt-6 rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-2 text-xs font-semibold text-zinc-200 hover:bg-zinc-800"
+                      className="mt-3 min-h-11 px-4 text-sm font-semibold text-zinc-300 hover:text-white"
                     >
-                      Send Another Message
+                      Start a new message
                     </button>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div>
-                        <label className="mb-1.5 block text-xs font-semibold text-zinc-300">
+                        <label htmlFor="contact-name" className="mb-1.5 block text-sm font-semibold text-zinc-300">
                           Your Name *
                         </label>
-                        <input
+                        <input id="contact-name"
                           type="text"
                           required
                           value={name}
                           onChange={(e) => setName(e.target.value)}
                           placeholder="e.g. Rahul Verma"
-                          className="w-full rounded-xl border border-zinc-800 bg-black px-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-cyan-400 focus:outline-none"
+                          className="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-3 text-base text-white placeholder-zinc-400 focus:border-cyan-400 focus:outline-none"
                         />
                       </div>
                       <div>
-                        <label className="mb-1.5 block text-xs font-semibold text-zinc-300">
+                        <label htmlFor="contact-reach" className="mb-1.5 block text-sm font-semibold text-zinc-300">
                           Phone Number or Email *
                         </label>
-                        <input
+                        <input id="contact-reach"
                           type="text"
                           required
                           value={contact}
                           onChange={(e) => setContact(e.target.value)}
                           placeholder="e.g. 9876543210"
-                          className="w-full rounded-xl border border-zinc-800 bg-black px-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-cyan-400 focus:outline-none"
+                          className="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-3 text-base text-white placeholder-zinc-400 focus:border-cyan-400 focus:outline-none"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-zinc-300">
+                      <label htmlFor="contact-need" className="mb-1.5 block text-sm font-semibold text-zinc-300">
                         What Do You Need?
                       </label>
-                      <select
+                      <select id="contact-need"
                         value={need}
                         onChange={(e) => setNeed(e.target.value)}
-                        className="w-full rounded-xl border border-zinc-800 bg-black px-4 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none"
+                        className="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-3 text-base text-white focus:border-cyan-400 focus:outline-none"
                       >
                         <option>A Website for My Business</option>
                         <option>Automatic WhatsApp Replies &amp; Bills</option>
@@ -152,24 +175,24 @@ export const ContactFooter: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-zinc-300">
+                      <label htmlFor="contact-message" className="mb-1.5 block text-sm font-semibold text-zinc-300">
                         Tell Us About Your Business (Optional)
                       </label>
-                      <textarea
+                      <textarea id="contact-message"
                         rows={3}
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
                         placeholder="e.g. I run a clinic / shop and want more customers to book online..."
-                        className="w-full rounded-xl border border-zinc-800 bg-black px-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-cyan-400 focus:outline-none"
+                        className="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-3 text-base text-white placeholder-zinc-400 focus:border-cyan-400 focus:outline-none"
                       />
                     </div>
 
                     <button
                       type="submit"
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-black transition hover:bg-zinc-200"
+                      className="btn btn-wa w-full"
                     >
-                      Send Message
-                      <Send className="h-4 w-4" />
+                      <WhatsAppIcon className="h-5 w-5" />
+                      Send on WhatsApp
                     </button>
                   </form>
                 )}
@@ -179,11 +202,11 @@ export const ContactFooter: React.FC = () => {
         </div>
       </section>
 
-      <footer className="border-t border-zinc-800/80 bg-black py-10 text-zinc-400">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+      <footer className="overflow-hidden bg-black pt-14 text-zinc-400">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-5 sm:flex-row sm:items-center sm:px-8">
           <div>
             <Logo size={34} theme="dark" />
-            <p className="mt-3 text-xs text-zinc-500">
+            <p className="mt-3 text-sm text-zinc-400">
               © {new Date().getFullYear()} Varnesh Solutions •{' '}
               <a href="mailto:ganeshmacharla2020@gmail.com" className="hover:text-white">
                 ganeshmacharla2020@gmail.com
@@ -194,7 +217,7 @@ export const ContactFooter: React.FC = () => {
               </a>
             </p>
           </div>
-          <div className="flex flex-wrap gap-6 text-xs text-zinc-400">
+          <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-zinc-300">
             <a href="#solutions" className="hover:text-white">
               How We Help
             </a>
@@ -211,6 +234,12 @@ export const ContactFooter: React.FC = () => {
               Contact
             </a>
           </div>
+        </div>
+        <div
+          aria-hidden="true"
+          className="mt-12 -mb-[5vw] bg-gradient-to-b from-blue-600 to-black bg-clip-text text-center font-display text-[26vw] leading-none font-bold tracking-[-0.06em] text-transparent select-none"
+        >
+          Varnesh
         </div>
       </footer>
     </>

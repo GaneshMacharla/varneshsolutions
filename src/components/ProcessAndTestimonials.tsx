@@ -1,5 +1,5 @@
 import React from 'react';
-import { Quote } from 'lucide-react';
+import { FadeSection } from './FadeSection';
 
 const steps = [
   {
@@ -51,50 +51,48 @@ const testimonials = [
 
 export const ProcessAndTestimonials: React.FC = () => {
   return (
-    <section id="process" className="border-b border-zinc-800/80 bg-black py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <span className="text-xs font-bold uppercase tracking-wider text-cyan-400">
-            Simple 4-Step Process
-          </span>
-          <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-            How We Work Together — Zero Stress.
-          </h2>
-        </div>
+    <section id="process" className="bg-black py-20 sm:py-32">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <FadeSection>
+          <h2 className="section-title max-w-3xl">How we work together, with zero stress.</h2>
+        </FadeSection>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="relative mt-16 grid gap-10 lg:grid-cols-4 lg:gap-8">
+          {/* The line runs down the steps on phones and across them on desktop */}
+          <li
+            aria-hidden="true"
+            className="absolute top-0 bottom-0 left-[23px] w-0.5 bg-gradient-to-b from-cyan-400 via-blue-600 to-indigo-500 lg:top-[23px] lg:bottom-auto lg:left-0 lg:h-0.5 lg:w-full lg:bg-gradient-to-r"
+          />
           {steps.map((s) => (
-            <div
-              key={s.num}
-              className="group rounded-2xl border border-zinc-800 bg-zinc-950 p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-zinc-600"
-            >
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-sm font-bold text-black transition-transform duration-300 group-hover:scale-110">
-                {s.num}
-              </div>
-              <h3 className="mt-4 text-lg font-bold text-white">{s.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-400">{s.detail}</p>
-            </div>
+            <li key={s.num} className="relative">
+              <FadeSection className="flex gap-6 lg:block">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white font-display text-xl font-bold text-black ring-8 ring-black">
+                  {s.num}
+                </span>
+                <div>
+                  <h3 className="text-2xl font-semibold tracking-tight text-white lg:mt-7">
+                    {s.title}
+                  </h3>
+                  <p className="mt-3 leading-relaxed text-zinc-400">{s.detail}</p>
+                </div>
+              </FadeSection>
+            </li>
           ))}
-        </div>
+        </ol>
 
-        {/* Testimonials */}
-        <div className="mt-14 grid gap-6 lg:grid-cols-3">
+        <div className="mt-24 grid gap-12 lg:mt-32 lg:grid-cols-3 lg:gap-10">
           {testimonials.map((t) => (
-            <div
-              key={t.author}
-              className="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-950 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-zinc-600"
-            >
-              <div>
-                <Quote className="h-6 w-6 text-zinc-700" />
-                <p className="mt-3 text-sm leading-relaxed text-zinc-300">
+            <FadeSection key={t.author}>
+              <figure className="flex h-full flex-col justify-between gap-7">
+                <blockquote className="font-display text-2xl leading-snug font-medium tracking-tight text-white">
                   &ldquo;{t.quote}&rdquo;
-                </p>
-              </div>
-              <div className="mt-5 border-t border-zinc-800 pt-4">
-                <div className="text-sm font-bold text-white">{t.author}</div>
-                <div className="text-xs text-zinc-500">{t.role}</div>
-              </div>
-            </div>
+                </blockquote>
+                <figcaption>
+                  <div className="font-semibold text-white">{t.author}</div>
+                  <div className="text-zinc-400">{t.role}</div>
+                </figcaption>
+              </figure>
+            </FadeSection>
           ))}
         </div>
       </div>

@@ -1,11 +1,11 @@
 import { CaseStudies } from './components/CaseStudies';
 import { ContactFooter } from './components/ContactFooter';
-import { FadeSection } from './components/FadeSection';
 import { Hero } from './components/Hero';
 import { MockupShowcase } from './components/MockupShowcase';
 import { Navbar } from './components/Navbar';
 import { ProcessAndTestimonials } from './components/ProcessAndTestimonials';
 import { Solutions } from './components/Solutions';
+import { FadeSection } from './components/FadeSection';
 import { Visualizations } from './components/Visualizations';
 import { WhatsAppButton } from './components/WhatsAppButton';
 
@@ -15,25 +15,17 @@ export function App() {
       <Navbar />
       <main>
         <Hero />
-        <FadeSection>
-          <Solutions />
-        </FadeSection>
+        <Solutions />
         <FadeSection>
           <MockupShowcase />
         </FadeSection>
         <FadeSection>
           <Visualizations />
         </FadeSection>
-        <FadeSection>
-          <CaseStudies />
-        </FadeSection>
-        <FadeSection>
-          <ProcessAndTestimonials />
-        </FadeSection>
+        <CaseStudies />
+        <ProcessAndTestimonials />
       </main>
-      <FadeSection>
-        <ContactFooter />
-      </FadeSection>
+      <ContactFooter />
       <WhatsAppButton />
     </div>
   );
